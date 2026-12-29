@@ -110,7 +110,7 @@ li:nth-child(even) .stop>svg{order:3}li:nth-child(even) .mid{order:2}li:nth-chil
 </style>
 <main id="end" hidden></main><main id="rep" hidden></main>
 
-<script src="questions.js?v=10"></script>
+<script src="questions.js?v=11"></script>
 <script>{
 const $ = i => document.getElementById(i), KEY = 'mitzi-quiz-1';
 let S = { r: {}, mute: false, name: '' }; try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); const many = JSON.parse(localStorage.getItem('splash-prep-players') || 'null'), one = many?.all?.[many.cur]; if (one) { S = Object.assign(S, one.S, { name: one.name === 'שחקן 1' ? '' : one.name }); localStorage.setItem(KEY, JSON.stringify(S)); localStorage.removeItem('splash-prep-players'); } } catch {}
@@ -151,7 +151,7 @@ const stat = i => { const a = at(i), d = a.filter(R); return { n: a.length, d: d
 const stars = i => { const s = stat(i), p = (s.one * 2 + s.two) / s.n / 2; return p >= .85 ? 3 : p >= .6 ? 2 : 1; };
 
 // ---- sound
-let ac; const audio = () => { try { if (!ac) { try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {} ac = new (window.AudioContext || webkitAudioContext)(); } if (ac.state !== 'running' && !document.hidden) ac.resume(); } catch {} return ac; };
+let ac; const audio = () => { try { if (!ac) { ac = new (window.AudioContext || webkitAudioContext)(); } if (ac.state !== 'running' && !document.hidden) ac.resume(); } catch {} return ac; };
 const tone = (to, f, n, d, type, v, end) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, n); if (end) o.frequency.exponentialRampToValueAtTime(end, n + d); g.gain.setValueAtTime(.0001, n); g.gain.linearRampToValueAtTime(v, n + .008); g.gain.exponentialRampToValueAtTime(.0001, n + d); o.connect(g).connect(to); o.start(n); o.stop(n + d + .02); };
 const beep = (f, t, d, type = 'sine', v = .13) => { if (S.mute || !audio()) return; try { tone(ac.destination, f, ac.currentTime + .01 + t, d, type, v * 1.9, f * (type === 'sine' ? 1.5 : .6)); } catch {} };
 // browsers allow sound only after a touch, so the first one opens it
@@ -313,7 +313,7 @@ $('nm').oninput = e => { S.name = e.target.value.trim(); save(); }; $('nm').onke
 window.quizTest = {  setLook: k => { S.look = k; save(); map(); }, stopAt: i => { stop = i; end(); }, ALL, judge, ask, enter, at };
 mute(); S.look ? map() : pick();
 // GitHub Pages lets browsers keep an old copy, so the site asks for the current version and reloads itself when it is behind. Raise VER and version.txt together.
-const VER = '10'; const newer = () => { if (cur || kill || !location.hostname.endsWith('github.io')) return; fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : VER).then(t => { t = t.trim(); if (!cur && !kill && /^\d+$/.test(t) && +t > +VER && !location.search.includes('v=' + t)) location.replace('?v=' + t); }).catch(() => {}); };
+const VER = '11'; const newer = () => { if (cur || kill || !location.hostname.endsWith('github.io')) return; fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : VER).then(t => { t = t.trim(); if (!cur && !kill && /^\d+$/.test(t) && +t > +VER && !location.search.includes('v=' + t)) location.replace('?v=' + t); }).catch(() => {}); };
 newer(); document.addEventListener('visibilitychange', () => { if (!document.hidden) newer(); });
 const hot = window.claude?.hot; hot?.snapshot?.(() => ({ S, id: cur && !queue ? cur.id : null })); const back = d => { if (!d?.S && !d?.P) return; S = Object.assign(S, d.S || d.P.all[d.P.cur].S); mute(); map(); const q = ALL.find(q => q.id === d.id); if (q && !R(q)) { stop = q.stop; ask(q); } }; hot?.ready ? hot.ready(back) : back(hot?.data);
 }</script></body></html>
