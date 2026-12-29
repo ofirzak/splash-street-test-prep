@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><title>Splash-Street Test Prep</title>
+<meta name="claude:search" content="משחק שאלות בחשבון ובגאומטריה לתחילת כיתה ה', בעברית. בוחרים חשבון או גאומטריה ועוברים תחנות לאורך רחוב עם החתולה מיצי, מקלידים תשובות, מסרטטים קווים, ובסוף כל תחנה משחקים קרב בלוני מים, מבוך או ריצת ארקייד. יש גם דוח להורים. Hebrew grade 5 maths quiz game with a comic street map.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="תרגול חשבון וגאומטריה לכיתה ה', עם משחק בסוף כל תחנה"><meta property="og:title" content="Splash-Street Test Prep"><meta property="og:description" content="תרגול חשבון וגאומטריה לכיתה ה', עם משחק בסוף כל תחנה"><link rel="icon" href="cat.webp">
+<link href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Hebrew:wght@600;800&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1733;--red:#ff2f55;--sun:#ffd400;--water:#1a8fd6;--sky:#5cc4f5;--mint:#8fe0c4;--paper:#fffdf6;--grass:#74c44d;--d:"Playpen Sans Hebrew",Rubik,sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{color-scheme:light;background:var(--sky);color:var(--ink);font:500 17px/1.45 Rubik,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--d);font-weight:800;line-height:1.1;margin:0}
+button{font:700 17px/1.2 Rubik,Arial,sans-serif;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;min-height:44px;user-select:none;-webkit-user-select:none}
+button:focus-visible,svg [tabindex]:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+bdi{unicode-bidi:isolate;white-space:nowrap;font-weight:700}svg{display:block}
+.card{background:var(--paper);border:4px solid var(--ink);border-radius:22px 26px 20px 24px;box-shadow:0 6px 0 var(--ink)}
+.go{background:#0f74b5;color:#fff;border:4px solid var(--ink);border-radius:16px;padding:10px 22px;box-shadow:0 5px 0 var(--ink);font:800 20px/1.2 var(--d)}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}.go:disabled{background:#d9d4e3;color:#655e7c;box-shadow:none}
+.alt{background:var(--sun);color:var(--ink)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 2px}.fr>:first-child{border-bottom:2.5px solid;padding:0 3px 1px}.fr>:last-child{padding-top:1px}
+@keyframes pop{40%{transform:scale(1.12)}}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}@keyframes hop{40%{transform:translateY(-16px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#map header{padding:22px 20px 0;max-width:620px;margin:auto;display:flex;align-items:end;gap:8px}
+#map h1{font-size:clamp(26px,7.6vw,46px)}#map h1 bdi{font-weight:inherit}#map header p{margin:8px 0 18px;font-size:17px}#map header img{width:clamp(120px,34vw,180px);margin-bottom:-10px;flex:none;height:auto}
+#pl{background:var(--paper);border:3px solid var(--ink);border-radius:13px;padding:6px 14px;margin:-6px 0 18px;font-size:16px;max-width:100%;overflow-wrap:anywhere}#pl u{font-weight:500;margin-inline-start:6px;text-underline-offset:3px}
+#who2{position:fixed;inset:0;z-index:20;background:#1d1733b3;display:grid;place-items:center;padding:16px;overflow:auto}#who2 .card{width:min(100%,380px);padding:18px}#who2 h2{font-size:28px;margin-bottom:12px}
+#who2 .p{display:flex;gap:8px;margin-bottom:9px}#who2 .p>:first-child{flex:1;text-align:start;border:3px solid var(--ink);border-radius:13px;padding:8px 14px;background:#fff;overflow-wrap:anywhere}#who2 .p>.on:first-child{background:var(--sun)}#who2 .p small{font-weight:500;display:block;font-size:14px}#who2 .p>:nth-child(2){font-size:14px;font-weight:500;text-decoration:underline;padding:0 6px}
+#who2 form{display:flex;gap:8px;margin-top:14px}#who2 input{flex:1;font:500 17px Rubik,Arial,sans-serif;height:50px;border:3px solid var(--ink);border-radius:13px;padding:0 12px;background:#fff;color:var(--ink)}#who2 input:focus-visible{outline:3px solid var(--water)}#who2 .shut{display:block;margin:12px auto 0;text-decoration:underline;font-weight:500}
+#street{background:var(--grass);border-top:5px solid var(--ink);padding:0 12px 40px}
+#subs{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:620px;margin:18px auto 14px}
+#subs button{padding:12px 8px 13px;display:grid;justify-items:center;gap:5px;background:var(--paper)}#subs button[aria-pressed=true]{background:var(--sun);transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+#subs svg{height:46px}#subs b{font:800 clamp(20px,5.8vw,26px)/1.1 var(--d)}#subs small{font-size:14px;font-weight:500}
+#stops{list-style:none;margin:0 auto;padding:22px 0 30px;max-width:620px;position:relative}
+#stops::before{content:"";position:absolute;inset-block:0;left:50%;width:64px;margin-left:-32px;background:repeating-linear-gradient(#fffdf6 0 22px,#0000 22px 46px) center/6px 100% no-repeat,#7d7a8c;border-inline:4px solid var(--ink)}
+.stop{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);align-items:center;margin-bottom:6px}
+.stop>svg{width:min(100%,150px);justify-self:center}
+.stop .sign{padding:9px 10px 10px;text-align:center}.stop .sign b{display:block;font:800 clamp(16px,4.6vw,21px)/1.15 var(--d)}.stop .sign small{font-size:14px;font-weight:500}
+.stop:nth-child(n) .mid{display:grid;place-items:center}.mid i{width:42px;height:42px;border-radius:50%;background:var(--paper);border:4px solid var(--ink);display:grid;place-items:center;font:900 18px Rubik,Arial,sans-serif}
+.done .mid i{background:var(--mint)}.now .mid i{background:var(--sun)}.now .sign{background:var(--sun)}
+li:nth-child(even) .stop>svg{order:3}li:nth-child(even) .mid{order:2}li:nth-child(even) .sign{order:1}
+.foot{max-width:620px;margin:auto;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative}
+.drops{display:flex;justify-content:center;gap:3px;margin-top:3px}.drops svg{width:18px;height:22px}
+</style>
+<main id="map"><header><div><h1 lang="en" dir="ltr" style="text-align:right"><bdi>Splash-Street</bdi> Test Prep</h1><p>בוחרים נושא ויוצאים לדרך. בסוף כל תחנה מחכה משחק!</p><button id="pl"></button></div><img src="cat.webp" alt="מיצי החתולה" width="420" height="420"></header>
+<div id="street"><div id="subs" role="group" aria-label="במה מתרכזים?"></div><ol id="stops"></ol><div class="foot"><button class="go" id="play"></button><button class="go alt" id="toRep">דוח להורים</button></div></div></main>
+
+<style>
+#quiz{max-width:560px;margin:auto;padding:10px 12px 24px;min-height:100vh;min-height:100dvh}
+.bar{display:flex;align-items:center;gap:8px}.ib{width:44px;height:44px;flex:none;display:grid;place-items:center;background:var(--paper);border:3px solid var(--ink);border-radius:13px}
+.ib svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#pipe{flex:1;height:24px;border:4px solid var(--ink);border-radius:14px;background:var(--paper);overflow:hidden}#pipe i{display:block;height:100%;background:var(--water);transition:width .4s}
+#num{font:900 16px Rubik,Arial,sans-serif;white-space:nowrap}
+#who{display:flex;align-items:end;gap:6px;margin:4px 6px -16px;position:relative}#who img{width:84px;height:auto;flex:none}#who img.hop{animation:hop .5s}
+#say{flex:1;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:7px 12px;margin-bottom:26px;font-size:16px;line-height:1.35}
+#say.no{background:#ffe3e8;animation:shake .35s}#say.ok{background:var(--mint)}
+#box{position:relative;padding:16px 14px 16px}#box.good{animation:pop .35s}
+#ask{font:700 19px/1.4 Rubik,Arial,sans-serif;text-wrap:pretty}.frame{border:3px solid var(--ink);border-radius:8px;padding:1px 7px;background:var(--sun)}
+#pic svg{width:100%;height:auto;margin:10px auto 0}#pic text,#in text{font-family:Rubik,Arial,sans-serif}
+#ex{direction:ltr;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 8px;font:700 clamp(21px,6.3vw,29px)/1.2 Rubik,Arial,sans-serif;margin:12px 0 2px}#ex:empty{display:none}
+#ex u{font-size:18px;text-decoration:none;direction:rtl}
+.f{font:inherit;min-width:2.3em;height:46px;padding:0 8px;border:3px dashed #8c84a5;border-radius:11px;background:#fff}.f.on{border:4px solid var(--water);background:#e4f5ff}
+.fr .f{min-width:2em;height:44px;margin:3px 0}#note{text-align:center;font-size:14px;margin:4px 0 0}
+.opts{display:grid;gap:9px;margin-top:14px}.opts button{border:3px solid var(--ink);border-radius:14px;background:#fff;padding:9px 6px;min-height:52px;box-shadow:0 3px 0 var(--ink)}
+.opts.wide button{text-align:start;padding-inline:14px}.opts.ten{direction:ltr;gap:6px}.opts.ten button{min-height:46px;padding:4px}
+.opts .on{background:var(--sun)}.opts .bad{background:#ffc9d3;text-decoration:line-through}.opts svg{width:100%;margin:auto}
+#line{min-height:54px;border:3px dashed #8c84a5;border-radius:14px;margin-top:12px;padding:6px;display:flex;flex-wrap:wrap;gap:6px}
+.tile{border:3px solid var(--ink);border-radius:12px;background:var(--sun);padding:7px 11px}#bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;justify-content:center}#bank .tile{background:#fff}#bank .off{visibility:hidden}
+#in>svg{width:100%;height:auto;margin:10px auto 0;touch-action:none}
+#keys{direction:ltr;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:16px}
+#keys button{background:var(--paper);border:3px solid var(--ink);border-radius:13px;height:52px;font:900 23px Rubik,Arial,sans-serif;box-shadow:0 3px 0 var(--ink)}#keys button:active{transform:translateY(2px);box-shadow:none}
+#keys .go{background:#0f74b5;grid-column:4;grid-row:2/5;height:auto;font:800 20px var(--d);padding:0}#keys .go:disabled{background:#d9d4e3}
+#acts{display:flex;gap:10px;margin-top:18px;justify-content:center}#acts .go{flex:1;max-width:300px}#skip{font-weight:500;font-size:16px;padding:0 14px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.drop{position:fixed;z-index:9;border-radius:50% 50% 50% 0;background:var(--water);border:2px solid var(--ink);pointer-events:none}
+</style>
+<main id="quiz" hidden><div class="bar"><button class="ib" id="home" aria-label="חזרה למפה"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M6 9v11h12V9"/></svg></button><div id="pipe"><i></i></div><span id="num"></span><button class="ib" id="snd" aria-label="צלילים"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="wave" d="M16 9q3 3 0 6M19 6q5 6 0 12"/></svg></button></div>
+<div id="who"><img src="cat.webp" alt=""><div id="say" aria-live="polite"></div></div>
+<section id="box" class="card"><div id="ask"></div><div id="pic"></div><div id="ex"></div><p id="note"></p><div id="in"></div></section>
+<div id="keys"></div><div id="acts"></div></main>
+
+<style>
+#end{max-width:560px;margin:auto;padding:18px 14px 30px;text-align:center}#end h2{font-size:36px}#end .drops svg{width:52px;height:62px}#end p{margin:8px 0}
+#sea{position:relative;height:min(52vh,420px);overflow:hidden;margin:14px 0 18px;background:linear-gradient(#bfe9ff,#5cc4f5 70%,var(--grass) 70%);touch-action:none}
+#sea>.go{position:absolute;inset:0;margin:auto;width:max-content;height:60px}#sea img{position:absolute;bottom:0;left:50%;width:120px;margin-left:-60px}
+.bal{position:absolute;bottom:-90px;width:66px;height:84px;min-height:0;animation:rise linear forwards}.bal svg{width:100%;height:100%;pointer-events:none}@keyframes rise{to{transform:translateY(-560px)}}
+#sea.g-maze{height:auto;max-width:430px;margin-inline:auto;background:#74c44d;aspect-ratio:1}#sea.g-maze>svg{width:100%;height:100%;touch-action:none}#mc{transition:transform .06s linear}
+#sea canvas{width:100%;height:100%;display:block}#rule{min-height:1.4em;font-size:16px}#sea .veil{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;background:#fffdf6d9;padding:12px}.veil b{font:800 23px/1.25 var(--d)}
+#cnt:empty{display:none}#cnt{pointer-events:none;background:var(--paper);border:3px solid var(--ink);border-radius:12px;padding:2px 10px;position:absolute;top:8px;right:8px;font:900 17px/1.4 Rubik,Arial,sans-serif;z-index:2}.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+#rep{max-width:620px;margin:auto;padding:18px 14px 40px}#rep h2{font-size:34px;margin:14px 0 4px}#rep h3{font-size:21px;margin-bottom:6px}#rep .card{padding:14px 16px;margin:16px 0}
+.sc{display:grid;grid-template-columns:8.6em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:15px;margin:7px 0}.sc div{height:18px;border:3px solid var(--ink);border-radius:10px;background:#fff;display:flex;overflow:hidden}.sc div i:first-child{background:var(--water)}.sc div i+i{background:var(--sun)}.sc b{direction:ltr;text-align:center}
+.miss{border-top:2px solid #d9d4e3;padding:10px 0;font-size:16px}.miss p{margin:0}.miss .r{color:#b80f35}.miss .g{color:#0b5f3c}
+</style>
+<div id="who2" role="dialog" aria-modal="true" aria-label="מי משחק?" hidden></div>
+<main id="end" hidden></main><main id="rep" hidden></main>
+
+<script src="questions.js"></script>
+<script>{
+const $ = i => document.getElementById(i), KEY = 'mitzi-quiz-1';
+// players on this device, each with their own answers. The first version kept a single player under KEY.
+const KEY2 = 'splash-prep-players', fresh = name => ({ name, S: { r: {}, mute: false } });
+let P = { cur: 0, all: [fresh('שחקן 1')] }; try { const old = JSON.parse(localStorage.getItem(KEY) || 'null'), now = JSON.parse(localStorage.getItem(KEY2) || 'null'); if (now?.all?.length) P = now; else if (old?.r) P.all[0].S = Object.assign(P.all[0].S, old); } catch {}
+let S = (P.all[P.cur] || P.all[P.cur = 0]).S;
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`), me = () => P.all[P.cur].name;
+const save = () => { try { localStorage.setItem(KEY2, JSON.stringify(P)); } catch {} };
+const fmt = n => String(n).replace(/\B(?=(\d{3})+$)/g, ',');
+const frs = s => s.replace(/\{([^/}]+)\/([^}]+)\}/g, '<span class="fr"><span>$1</span><span>$2</span></span>');
+const md = s => s.replace(/`([^`]+)`/g, (_, m) => `<bdi dir="ltr">${frs(m.replace(/</g, '&lt;').replace(/>/g, '&gt;'))}</bdi>`);
+const drop = on => `<svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 2Q21 14 21 19A9 9 0 0 1 3 19Q3 14 12 2Z" fill="${on ? '#1a8fd6' : '#fffdf6'}" stroke="#1d1733" stroke-width="2.5"/></svg>`;
+const drops = n => `<span class="drops" role="img" aria-label="${n} מתוך 3 טיפות">${[0, 1, 2].map(i => drop(i < n)).join('')}</span>`;
+const house = ([r, w]) => `<svg viewBox="0 0 150 128" aria-hidden="true"><g stroke="#1d1733" stroke-width="4" stroke-linejoin="round"><path d="M104 22V6h16v30" fill="#cfc8bd"/><path d="M22 58H128V122H22Z" fill="${w}"/><path d="M8 62L75 10L142 62Z" fill="${r}"/><path d="M62 122V88a13 13 0 0 1 26 0v34Z" fill="${r}"/><path d="M32 74h20v22H32ZM98 74h20v22H98Z" fill="#a5e3ff"/></g><path d="M42 74v22M32 85h20M108 74v22M98 85h20" stroke="#1d1733" stroke-width="3"/><circle cx="81" cy="106" r="2.5"/><path d="M6 122q8-22 20 0ZM126 122q9-20 20 0Z" fill="#3f9a35" stroke="#1d1733" stroke-width="3"/></svg>`;
+const ALL = STOPS.flatMap((s, i) => s.q.map(q => ({ ...q, stop: i }))), at = i => ALL.filter(q => q.stop === i), R = q => S.r[q.id];
+const stat = i => { const a = at(i), d = a.filter(R); return { n: a.length, d: d.length, one: d.filter(q => R(q).p === 2).length, two: d.filter(q => R(q).p === 1).length }; };
+const stars = i => { const s = stat(i), p = (s.one * 2 + s.two) / s.n / 2; return p >= .85 ? 3 : p >= .6 ? 2 : 1; };
+
+// ---- sound
+let ac; const beep = (f, t, d, type = 'sine', v = .13) => { if (S.mute) return; try { ac ??= new (window.AudioContext || webkitAudioContext)(); ac.resume(); const o = ac.createOscillator(), g = ac.createGain(), n = ac.currentTime + t; o.type = type; o.frequency.setValueAtTime(f, n); o.frequency.exponentialRampToValueAtTime(f * (type === 'sine' ? 1.5 : .6), n + d); g.gain.setValueAtTime(v, n); g.gain.exponentialRampToValueAtTime(.001, n + d); o.connect(g).connect(ac.destination); o.start(n); o.stop(n + d); } catch {} };
+const good = () => [520, 660, 880].forEach((f, i) => beep(f, i * .09, .18)), nope = () => beep(200, 0, .25, 'triangle'), plop = () => beep(300 + Math.random() * 300, 0, .12);
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const splash = (x, y, n = 16) => { if (calm) return; for (let i = 0; i < n; i++) { const e = document.createElement('i'), z = 8 + Math.random() * 14, a = Math.random() * 6.3, d = 50 + Math.random() * 110; e.className = 'drop'; e.style.cssText = `left:${x}px;top:${y}px;width:${z}px;height:${z}px`; document.body.append(e); e.animate([{ transform: 'rotate(-45deg)' }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d - 40}px) rotate(-45deg)` }, { transform: `translate(${Math.cos(a) * d * 1.2}px,${Math.sin(a) * d + 130}px) rotate(-45deg)`, opacity: 0 }], { duration: 750, easing: 'ease-out' }).onfinish = () => e.remove(); } };
+
+// ---- screens
+const show = n => { for (const m of ['map', 'quiz', 'end', 'rep']) $(m).hidden = m !== n; clearTimeout(tick); clearInterval(sea); kill?.(); kill = null; if (n !== 'quiz') cur = null; scrollTo(0, 0); };
+let kill = null, tick, sea, cur = null, st = null, stop = 0, queue = null;
+const GEO = 5, SUBS = { math: ['חשבון', [0, 1, 2, 3, 4]], geo: ['גאומטריה', [5, 6]] }, sub = () => SUBS[S.sub] ? S.sub : 'math', mine = () => SUBS[sub()][1];
+const PIC = { math: '<svg viewBox="0 0 100 46" aria-hidden="true"><g fill="none" stroke="#1d1733" stroke-width="13" stroke-linecap="round"><path d="M22 9v28M8 23h28M64 11l24 24M88 11L64 35"/></g><g fill="none" stroke-width="6" stroke-linecap="round"><path d="M22 9v28M8 23h28" stroke="#ff2f55"/><path d="M64 11l24 24M88 11L64 35" stroke="#1a8fd6"/></g></svg>', geo: '<svg viewBox="0 0 100 46" aria-hidden="true"><g stroke="#1d1733" stroke-width="3.5" stroke-linejoin="round"><path d="M4 41L26 5L48 41Z" fill="#8fe0c4"/><path d="M56 16L67 5H96V30L85 41H56Z" fill="#ff8a1f"/><path d="M56 16H85V41M85 16L96 5" fill="none"/></g></svg>' };
+const nextStop = () => mine().find(i => stat(i).d < stat(i).n) ?? -1;
+function players() { const w = $('who2'); w.hidden = false;
+  w.innerHTML = `<div class="card"><h2>מי משחק?</h2>${P.all.map((p, i) => `<div class="p"><button data-p1="${i}" class="${i === P.cur ? 'on' : ''}">${esc(p.name)}<small>${Object.keys(p.S.r).length} מתוך ${ALL.length} שאלות</small></button>${P.all.length > 1 ? `<button data-del="${i}">מחיקה</button>` : ''}</div>`).join('')}<form><input id="nm" maxlength="14" placeholder="שם או כינוי" aria-label="שם השחקן" autocomplete="off"><button class="go">הוספה</button></form><button class="shut">סגירה</button></div>`;
+  const go = i => { P.cur = i; S = P.all[i].S; save(); w.hidden = true; mute(); map(); };
+  w.onclick = e => { const t = e.target.closest('button'), d = t?.dataset; if (e.target === w || t?.className === 'shut') { w.hidden = true; $('pl').focus(); } else if (d?.p1) go(+d.p1); else if (d?.del) { if (!d.y) { d.y = 1; t.textContent = 'בטוח?'; return; } const i = +d.del; P.all.splice(i, 1); if (P.cur > i || P.cur >= P.all.length) P.cur--; P.cur = Math.max(0, P.cur); S = P.all[P.cur].S; save(); mute(); map(); players(); } };
+  w.querySelector('form').onsubmit = e => { e.preventDefault(); const n = $('nm').value.trim(); if (!n) return $('nm').focus(); const only = P.all[0]; if (P.all.length === 1 && only.name === 'שחקן 1' && !Object.keys(only.S.r).length) only.name = n; else P.all.push(fresh(n)); go(P.all.length - 1); }; }
+function map() { show('map'); queue = null; $('pl').innerHTML = `${esc(me())}<u>החלפה</u>`; const now = nextStop();
+  $('subs').innerHTML = Object.entries(SUBS).map(([k, [n, a]]) => { const d = a.reduce((t, i) => t + stat(i).d, 0), all = a.reduce((t, i) => t + stat(i).n, 0); return `<button class="card" data-sub="${k}" aria-pressed="${k === sub()}">${PIC[k]}<b>${n}</b><small>${d === all ? 'הושלם!' : d ? `${d} מתוך ${all}` : `${all} שאלות`}</small></button>`; }).join('');
+  $('stops').innerHTML = mine().map((i, k) => { const s = STOPS[i], x = stat(i), full = x.d === x.n; return `<li><button class="stop ${full ? 'done' : i === now ? 'now' : ''}" data-i="${i}">${house(s.c)}<span class="mid"><i>${k + 1}</i></span><span class="sign card"><b>${s.name}</b><small>${full ? '' : (x.d ? `${x.d} מתוך ${x.n}` : `${x.n} שאלות`) + '<br>'}${full ? 'משחק' : 'ואז'}: ${GAMES[PLAY[i][0]].n}</small>${full ? drops(stars(i)) : ''}</span></button></li>`; }).join('');
+  $('play').textContent = now < 0 ? `סיימתם ${SUBS[sub()][0]}! לחגיגה` : mine().some(i => stat(i).d) ? 'ממשיכים' : 'יוצאים לדרך'; }
+function enter(i) { stop = i; S.sub = i < GEO ? 'math' : 'geo'; save(); queue = null; const q = at(i).find(q => !R(q)); q ? ask(q) : end(); }
+const list = () => queue || at(stop);
+function advance() { const a = list(), i = a.findIndex(q => q.id === cur.id);
+  if (queue) return i + 1 < a.length ? ask(a[i + 1]) : (queue = null, report());
+  const n = [...a.slice(i + 1), ...a.slice(0, i)].find(q => !R(q)); n ? ask(n) : end(); }
+
+// ---- one question
+const HI = ['אני סומכת עליכם!', 'בואו נראה מה יש כאן…', 'קחו את הזמן.', 'אפשר להיעזר בדף ועיפרון.', 'עוד קצת ואני בבית!'], YES = ['שפריץ! נכון!', 'בול!', 'מיאו! איזה יופי!', 'מעולה!', 'רטוב ומדויק!'];
+const any = a => a[Math.floor(Math.random() * a.length)];
+function ask(q) { show('quiz'); cur = q; const a = list(), k = a.findIndex(x => x.id === q.id);
+  st = { v: [], f: 0, sel: [], tries: 0, bad: [], over: false, first: '' };
+  $('pipe').firstChild.style.width = (queue ? k : a.filter(R).length) / a.length * 100 + '%'; $('num').textContent = `${k + 1}/${a.length}`; $('num').dir = 'ltr';
+  say(any(HI)); $('ask').innerHTML = md(q.q); $('pic').innerHTML = q.pic || ''; $('note').textContent = q.note || ''; $('note').hidden = !q.note; $('box').className = 'card';
+  const n = (q.x?.match(/_/g) || []).length; st.v = Array(n).fill(''); draw(); }
+const say = (h, c = '') => { const e = $('say'); e.className = ''; void e.offsetWidth; e.className = c; e.innerHTML = h; };
+const kind = () => cur.type || 'num';
+const ready = () => { const k = kind(); return k === 'num' ? st.v.every((v, i) => v !== '' || (cur.opt && i % 2)) : k === 'tiles' ? st.sel.length > 1 : st.sel.length > 0; };
+function expr() { let n = 0; const f = () => { const i = n++; return `<button class="f ${i === st.f && !st.over ? 'on' : ''}" data-f="${i}" aria-label="תיבה ${i + 1}">${st.v[i] === '' ? '&nbsp;' : fmt(st.v[i])}</button>`; };
+  return (cur.x || '').split(/(\{[^}]+\}|_|\s)/).filter(s => s && s.trim()).map(s => { if (s === '_') return f(); const m = s.match(/^\{(.+)\/(.+)\}$/); if (m) { const a = m[1] === '_' ? f() : m[1], b = m[2] === '_' ? f() : m[2]; return `<span class="fr"><span>${a}</span><span>${b}</span></span>`; } return `<span>${s.replace(/</g, '&lt;')}</span>`; }).join('') + (cur.u ? `<u>${cur.u}</u>` : ''); }
+function draw() { const q = cur, k = kind(), I = $('in'); $('ex').innerHTML = expr();
+  if (/70 : 8/.test(q.x)) $('ex').innerHTML = `<span>70 : 8 =</span>${[0, 1].map(i => `${i ? '<u>שארית</u>' : ''}<button class="f ${i === st.f && !st.over ? 'on' : ''}" data-f="${i}" aria-label="${i ? 'שארית' : 'תוצאה'}">${st.v[i] || '&nbsp;'}</button>`).join('')}`;
+  if (k === 'pick' || k === 'multi') I.innerHTML = `<div class="opts ${q.cols > 3 ? 'ten' : ''} ${q.cols === 1 ? 'wide' : ''}" style="grid-template-columns:repeat(${q.cols},minmax(0,1fr))">${q.o.map((o, i) => `<button data-o="${i}" aria-pressed="${st.sel.includes(i)}" class="${st.sel.includes(i) ? 'on' : ''} ${st.bad.includes(i) ? 'bad' : ''}" ${o[0] === '<' ? `aria-label="סרטוט ${i + 1}"` : ''}>${md(o)}</button>`).join('')}</div>`;
+  else if (k === 'tiles') I.innerHTML = `<div id="line">${st.sel.map((i, p) => `<button class="tile" data-un="${p}">${q.o[i]}</button>`).join('')}</div><div id="bank">${q.o.map((o, i) => `<button class="tile ${st.sel.includes(i) ? 'off' : ''}" data-add="${i}">${o}</button>`).join('')}</div>`;
+  else if (k === 'sides') { const p = q.poly; I.innerHTML = `<svg viewBox="0 0 ${q.w} ${q.ht}" style="max-width:${q.w}px"><path d="M${p.join('L')}Z" fill="#ffe98a"/>${p.map((a, i) => { const b = p[(i + 1) % p.length], c = `x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"`, on = st.sel.includes(i); return `<line ${c} stroke="${on ? '#1a8fd6' : '#1d1733'}" stroke-width="${on ? 10 : 5}" stroke-linecap="round"/><line ${c} data-side="${i}" tabindex="0" role="button" aria-label="צלע ${i + 1}" stroke="#0000" stroke-width="40" pointer-events="stroke" style="cursor:pointer"/>`; }).join('')}</svg>`; }
+  else if (k === 'draw') { I.innerHTML = `<svg id="pad" viewBox="0 0 ${q.w} ${q.ht}" style="max-width:${q.w}px">${q.bg}${st.sel.map(s => { const [a, b] = s.split('-').map(i => q.pts[i]); return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#1a8fd6" stroke-width="6" stroke-linecap="round"/>`; }).join('')}<line id="rub" stroke="#1a8fd6" stroke-width="5" stroke-linecap="round" visibility="hidden"/>${q.pts.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${st.p === i ? 11 : q.pts.length > 20 ? 5 : 8}" data-p="${i}" tabindex="0" role="button" aria-label="נקודה ${i + 1}" fill="${st.p === i ? '#1a8fd6' : i === q.red ? '#ff2f55' : '#fffdf6'}" stroke="#1d1733" stroke-width="2.5"/>`).join('')}</svg>`; }
+  else I.innerHTML = '';
+  const num = k === 'num' && !st.over; $('keys').hidden = !num; $('keys').innerHTML = ''; if (num) $('keys').innerHTML = '789⌫456123'.split('').concat('0', $n() > 1 ? '⇥' : '').filter(Boolean).map(c => `<button data-k="${c}" aria-label="${c === '⌫' ? 'מחיקה' : c === '⇥' ? 'לתיבה הבאה' : c}" ${c === '0' ? `style="grid-column:1/${$n() > 1 ? 3 : 4}"` : ''}>${c}</button>`).join('') + `<button class="go" id="chk" ${ready() ? '' : 'disabled'}>בדיקה</button>`;
+  $('acts').innerHTML = st.over ? '<button class="go" id="nx">הלאה</button>' : (k === 'num' || k === 'pick' ? '' : `<button class="go" id="chk" ${ready() ? '' : 'disabled'}>בדיקה</button>`) + (st.tries || queue ? '' : '<button id="skip">אחר כך</button>'); }
+const $n = () => st.v.length;
+const given = () => { const k = kind(); return k === 'num' ? (cur.x.includes('{_') ? st.v.reduce((s, v, i) => s + (i % 2 ? (v ? '/' + v : '') : (i ? ' , ' : '') + v), '') : st.v.map(v => fmt(v)).join(' , ')) : k === 'draw' || k === 'sides' ? 'סרטוט' : st.sel.map(i => cur.o[i][0] === '<' ? 'סרטוט ' + (i + 1) : cur.o[i].replace(/`/g, '')).join(k === 'tiles' ? ' ' : ', '); };
+function judge(q, v, sel) { const k = q.type || 'num'; if (k === 'num') { const n = v.map(x => x === '' ? '' : +x); return q.ok ? q.ok(n) : q.a.every((a, i) => a === n[i]); } if (k === 'pick') return sel[0] === q.a; if (k === 'tiles') return sel.join() === q.a.join(); if (k === 'multi') return sel.length === q.a.length && q.a.every(i => sel.includes(i)); return q.ok(sel); }
+function check() { if (st.over || !ready()) return; const r = judge(cur, st.v, st.sel), b = $('box').getBoundingClientRect();
+  if (typeof r === 'string') return say(r, 'no');
+  if (r) { st.over = true; const p = st.tries ? 1 : 2; if (!queue) { S.r[cur.id] = { p, g: st.first }; save(); } good(); splash(b.left + b.width / 2, b.top + b.height / 2); draw(); $('box').classList.add('good'); const c = $('who').firstElementChild; c.classList.remove('hop'); void c.offsetWidth; c.classList.add('hop'); say(any(YES), 'ok'); const id = cur.id; tick = setTimeout(() => { if (cur?.id === id) advance(); }, 1300); return; }
+  nope(); st.tries++; st.first ||= given();
+  if (st.tries > 1 || cur.one) { st.over = true; if (!queue) { S.r[cur.id] = { p: 0, g: st.first }; save(); } draw(); say((cur.one ? 'לא הפעם. ' : 'התשובה: ') + md(cur.s), 'no'); }
+  else { if (kind() === 'pick') { st.bad.push(st.sel[0]); st.sel = []; } else if (kind() === 'num') st.f = 0, st.fresh = true; draw(); say('כמעט! ' + md(cur.h), 'no'); } }
+function key(c) { if (!cur || st.over || kind() !== 'num') return; const i = st.f; if (c === '⌫') { if (st.v[i] === '' && i) st.f--; st.v[st.f] = st.fresh ? '' : st.v[st.f].slice(0, -1); } else if (c === '⇥') st.f = (i + 1) % $n(); else { const s = st.fresh ? '' : st.v[i]; if (s.length < 7) st.v[i] = String(+(s + c)); } st.fresh = c === '⇥'; beep(500, 0, .04, 'triangle', .05); draw(); }
+const toggle = (a, b) => { const s = a < b ? a + '-' + b : b + '-' + a; st.sel = st.sel.includes(s) ? st.sel.filter(x => x !== s) : cur.max === 1 ? [s] : [...st.sel, s]; };
+
+$('quiz').addEventListener('click', e => { const t = e.target.closest('button,[data-side]'); if (!t) return; const d = t.dataset;
+  if (t.id === 'home') return map(); if (t.id === 'snd') { S.mute = !S.mute; save(); return mute(); } if (t.id === 'nx') { clearTimeout(tick); return advance(); } if (t.id === 'skip') return advanceSkip(); if (t.id === 'chk') return check();
+  if (st.over) return;
+  if (d.k) key(d.k); else if (d.f) { st.f = +d.f; st.fresh = true; draw(); }
+  else if (d.o) { const i = +d.o; if (st.bad.includes(i)) return; if (kind() === 'pick') { st.sel = [i]; draw(); check(); } else { st.sel = st.sel.includes(i) ? st.sel.filter(x => x !== i) : [...st.sel, i]; plop(); draw(); } }
+  else if (d.add) { if (!st.sel.includes(+d.add)) st.sel.push(+d.add); plop(); draw(); } else if (d.un) { st.sel.splice(+d.un, 1); draw(); }
+  else if (d.side) { const i = +d.side; st.sel = st.sel.includes(i) ? st.sel.filter(x => x !== i) : [...st.sel, i].slice(-2); plop(); draw(); } });
+function advanceSkip() { const a = list(), i = a.findIndex(q => q.id === cur.id), n = [...a.slice(i + 1), ...a.slice(0, i)].find(q => !R(q)); if (n) ask(n); else say('זו השאלה האחרונה בתחנה, ננסה?'); }
+const mute = () => { $('wave').style.opacity = S.mute ? 0 : 1; $('snd').setAttribute('aria-pressed', !S.mute); };
+// drawing: tap two points, or drag from one to the other
+let from = null; const spot = e => { const m = $('pad').getScreenCTM().inverse(), p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m); let b = -1, bd = 30; cur.pts.forEach(([x, y], i) => { const d = Math.hypot(x - p.x, y - p.y); if (d < bd) bd = d, b = i; }); return [b, p]; };
+const tapPoint = i => { if (st.p != null && st.p !== i) { toggle(st.p, i); st.p = null; from = null; plop(); } else { st.p = i; from = i; } draw(); };
+$('in').addEventListener('pointerdown', e => { if (!e.target.closest('#pad') || st.over) return; e.preventDefault(); const [i] = spot(e); if (i >= 0) tapPoint(i); });
+addEventListener('pointermove', e => { if (from == null || !cur || !$('pad')) return; const [, p] = spot(e), l = $('rub'), a = cur.pts[from]; l.setAttribute('x1', a[0]); l.setAttribute('y1', a[1]); l.setAttribute('x2', p.x); l.setAttribute('y2', p.y); l.setAttribute('visibility', 'visible'); });
+addEventListener('pointerup', e => { if (from == null) return; const a = from; from = null; if (!cur || !$('pad')) return; const [i] = spot(e); if (i >= 0 && i !== a) { toggle(a, i); st.p = null; plop(); } draw(); });
+addEventListener('pointercancel', () => { from = null; });
+addEventListener('keydown', e => { if (!cur || e.ctrlKey || e.metaKey) return; const p = e.target.dataset;
+  if ((e.key === 'Enter' || e.key === ' ') && (p?.p || p?.side) && !st.over) { e.preventDefault(); if (p.p) { const i = p.p; tapPoint(+i); from = null; document.querySelector(`[data-p="${i}"]`)?.focus(); } else e.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); return; }
+  if (/^\d$/.test(e.key)) key(e.key); else if (e.key === 'Backspace') { e.preventDefault(); key('⌫'); } else if (e.key === 'Enter' && !(e.target.closest?.('button') && !e.target.dataset.k && !e.target.dataset.f)) { e.preventDefault(); if (st.over) { clearTimeout(tick); advance(); } else check(); } });
+
+// ---- end of a stop: water balloons
+const COL = ['#ff2f55', '#ffd400', '#7a4fd0', '#00a59a', '#ff8a1f'];
+function end() { const x = stat(stop), last = nextStop() < 0, n = stars(stop); show('end');
+  $('end').innerHTML = `<h2>${last ? `סיימתם את כל ה${SUBS[sub()][0]}!` : `סיימתם: ${STOPS[stop].name}`}</h2>${drops(n)}<p>${x.one} מתוך ${x.n} נכונות בניסיון ראשון${x.two ? `, ועוד ${x.two} בניסיון שני` : ''}</p><div id="sea" class="card"><b id="cnt"></b><img src="cat.webp" alt=""><button class="go" id="war">${GAMES[PLAY[stop][0]].go}</button></div><p id="rule">${GAMES[PLAY[stop][0]].rule[PLAY[stop][1]]}</p><div class="row"><button class="go alt" id="toMap">למפה</button><button class="go alt" id="again">התחנה מההתחלה</button>${last ? '<button class="go" id="rp">דוח להורים</button>' : ''}</div>`; good();
+  $('toMap').onclick = map; $('again').onclick = () => { if ($('again').dataset.y) { at(stop).forEach(q => delete S.r[q.id]); save(); enter(stop); } else { $('again').dataset.y = 1; $('again').textContent = 'למחוק את התשובות ולהתחיל?'; } }; if (last) $('rp').onclick = report; $('war').onclick = war; }
+// Which game waits at each stop, and how hard: the second time round is harder.
+const PLAY = [['bal', 0], ['maze', 0], ['run', 0], ['bal', 1], ['maze', 1], ['maze', 0], ['run', 1]];
+const GAMES = {
+  bal: { n: 'קרב בלונים', go: 'קרב בלונים!', rule: ['מפוצצים כמה שיותר בלונים ב-15 שניות.', 'בלון זהב שווה 3. בלון שחור מוריד 2!'], play: balloons },
+  maze: { n: 'מבוך', go: 'למבוך!', rule: ['גוררים את האצבע ומובילים את מיצי הביתה. אפשר גם עם החצים.', 'מבוך גדול יותר. אספו את הטיפות בדרך הביתה.'], play: maze },
+  run: { n: 'ארקייד', go: 'לרוץ!', rule: ['לוחצים כדי לקפוץ. אוספים טיפות ונזהרים מהמכשולים.', 'מהר יותר, ולפעמים עף בלון: מתחתיו לא קופצים!'], play: runner } };
+function war() { kill?.(); clearInterval(sea); const box = $('sea'), [g, lvl] = PLAY[stop]; box.className = 'card g-' + g; box.innerHTML = '<b id="cnt"></b>'; GAMES[g].play(box, lvl); }
+// n = score, low = a smaller number is better
+function over(box, text, n, low) { kill?.(); kill = null; clearInterval(sea); const k = PLAY[stop].join(''), b = (S.best ??= {}), was = b[k], rec = n > 0 && (was == null || (low ? n < was : n > was)); if (rec) { b[k] = n; save(); }
+  $('cnt').textContent = ''; const d = document.createElement('div'); d.className = 'veil'; d.innerHTML = `<b>${text}</b>${rec && was != null ? '<span>שיא חדש!</span>' : b[k] ? `<span>השיא: ${b[k]}${low ? ' שניות' : ''}</span>` : ''}<button class="go" id="war">שוב!</button>`; box.append(d); good(); setTimeout(() => { if (d.isConnected) $('war').onclick = war; }, 350); }
+
+function balloons(box, lvl) { let hit = 0, left = 15, n = 0; box.insertAdjacentHTML('beforeend', '<img src="cat.webp" alt="">'); const c = () => $('cnt').textContent = `${hit} נקודות · ${left}`; c();
+  const add = () => { const b = document.createElement('button'), x = lvl ? Math.random() : .5, v = x < .15 ? 3 : x > .8 ? -2 : 1, k = v === 3 ? '#ffc400' : v < 0 ? '#1d1733' : any(lvl ? COL.filter(c => c !== '#ffd400') : COL); b.className = 'bal'; b.setAttribute('aria-label', v === 3 ? 'בלון זהב' : v < 0 ? 'בלון שחור' : 'בלון');
+    b.innerHTML = `<svg viewBox="0 0 66 84"><path d="M33 72C10 60 4 44 4 32a29 29 0 0 1 58 0C62 44 56 60 33 72ZM26 80l7-9 7 9Z" fill="${k}" stroke="#1d1733" stroke-width="3.5" stroke-linejoin="round"/><path d="M15 32q1-14 13-18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>${v === 1 ? '' : `<text x="33" y="45" text-anchor="middle" direction="ltr" font-size="22" font-weight="900" fill="${v < 0 ? '#fff' : '#1d1733'}">${v < 0 ? '−2' : '+3'}</text>`}</svg>`;
+    b.style.left = Math.random() * (box.clientWidth - 74) + 'px'; b.style.animationDuration = (v === 3 ? 2.1 : 2.8) + Math.random() * 1.6 + 's'; if (calm) b.style.bottom = Math.random() * (box.clientHeight - 90) + 'px';
+    const pop = e => { if (!b.isConnected) return; hit = Math.max(0, hit + v); v < 0 ? nope() : plop(); if (e.clientX) splash(e.clientX, e.clientY, 9); b.remove(); c(); }; b.onpointerdown = pop; b.onclick = pop; b.onanimationend = () => b.remove(); box.append(b); if (calm) setTimeout(() => b.remove(), 2500); };
+  add(); sea = setInterval(() => { if (++n % 5 === 0) { left--; c(); } if (left <= 0) { box.querySelectorAll('.bal').forEach(b => b.remove()); over(box, `צברתם ${hit} נקודות!`, hit); } else if (n % (lvl ? 2 : 2) === 0) add(); }, 200); }
+
+function maze(box, lvl) { const N = lvl ? 11 : 8, Z = 40, W = N * Z, D = [[1, 0], [0, 1], [-1, 0], [0, -1]], open = new Set(), id = (x, y) => y * N + x, key = (a, b) => a < b ? a + '-' + b : b + '-' + a, inn = (x, y) => x >= 0 && y >= 0 && x < N && y < N;
+  // carve every cell from the start, then knock out a few walls so there is more than one way
+  const seen = new Set([0]), path = [[0, 0]]; while (path.length) { const [x, y] = path.at(-1), go = D.map(([a, b]) => [x + a, y + b]).filter(([a, b]) => inn(a, b) && !seen.has(id(a, b))); if (!go.length) { path.pop(); continue; } const [a, b] = any(go); seen.add(id(a, b)); open.add(key(id(x, y), id(a, b))); path.push([a, b]); }
+  for (let i = 0; i < N; i++) { const x = Math.floor(Math.random() * (N - 1)), y = Math.floor(Math.random() * N); open.add(key(id(x, y), id(x + 1, y))); }
+  let w = ''; for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { if (x < N - 1 && !open.has(key(id(x, y), id(x + 1, y)))) w += `M${(x + 1) * Z} ${y * Z}v${Z}`; if (y < N - 1 && !open.has(key(id(x, y), id(x, y + 1)))) w += `M${x * Z} ${(y + 1) * Z}h${Z}`; }
+  const gems = new Set(); while (gems.size < (lvl ? 6 : 4)) { const g = Math.floor(Math.random() * N * N); if (g && g !== N * N - 1) gems.add(g); } const all = gems.size;
+  box.insertAdjacentHTML('beforeend', `<svg viewBox="-4 -4 ${W + 8} ${W + 8}" role="img" aria-label="מבוך">${house(STOPS[stop].c).replace('<svg ', `<svg x="${W - Z + 2}" y="${W - Z + 3}" width="${Z - 4}" height="${Z - 6}" `)}${[...gems].map(g => drop(1).replace('<svg ', `<svg id="g${g}" x="${g % N * Z + 11}" y="${Math.floor(g / N) * Z + 9}" width="18" height="22" `)).join('')}<path d="${w}" fill="none" stroke="#1d1733" stroke-width="6" stroke-linecap="round"/><g id="mc"><image href="cat.webp" x="2" y="2" width="36" height="36"/></g></svg>`);
+  const v = box.querySelector('svg'), t0 = performance.now(); let x = 0, y = 0, to = null, sec = () => Math.round((performance.now() - t0) / 1000);
+  const step = (a, b) => { if (!inn(x + a, y + b) || !open.has(key(id(x, y), id(x + a, y + b)))) return false; x += a; y += b; $('mc').style.transform = `translate(${x * Z}px,${y * Z}px)`; if (gems.delete(id(x, y))) { $('g' + id(x, y)).remove(); plop(); } if (x === N - 1 && y === N - 1) { const s = Math.max(1, sec()), got = all - gems.size; over(box, `מיצי בבית תוך ${s} שניות!<br>${got} מתוך ${all} טיפות`, s, true); } return true; };
+  const aim = e => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(v.getScreenCTM().inverse()); to = [Math.max(0, Math.min(N - 1, Math.floor(p.x / Z))), Math.max(0, Math.min(N - 1, Math.floor(p.y / Z)))]; };
+  v.onpointerdown = e => { e.preventDefault(); v.setPointerCapture(e.pointerId); aim(e); }; v.onpointermove = e => { if (to) aim(e); }; v.onpointerup = v.onpointercancel = () => { to = null; };
+  const keys = e => { const d = { ArrowRight: 0, ArrowDown: 1, ArrowLeft: 2, ArrowUp: 3 }[e.key]; if (d != null) { e.preventDefault(); step(...D[d]); } }; addEventListener('keydown', keys); kill = () => removeEventListener('keydown', keys);
+  sea = setInterval(() => { if (to) { const a = to[0] - x, b = to[1] - y, h = [Math.sign(a), 0], u = [0, Math.sign(b)]; if (a || b) { const o = Math.abs(a) >= Math.abs(b) ? [h, u] : [u, h]; o.some(([p, q]) => (p || q) && step(p, q)); } } if ($('cnt') && !box.querySelector('.veil')) $('cnt').textContent = ''; }, 60); }
+
+function runner(box, lvl) { const cv = document.createElement('canvas'), g = cv.getContext('2d'), im = new Image(), I = '#1d1733', TIME = lvl ? 40 : 30; im.src = 'cat.webp'; box.append(cv);
+  let W, H, G; const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = box.clientWidth; H = box.clientHeight; G = H - 56; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); }; size(); addEventListener('resize', size);
+  const X = 58, C = 66; let y = 0, vy = 0, jumps = 0, t = 0, dist = 0, life = 3, got = 0, safe = 0, gap = W * .7, last = 0, raf, things = [];
+  const jump = () => { if (jumps < 2) { vy = jumps ? 620 : 760; jumps++; beep(330, 0, .12); } }, press = e => { e.preventDefault(); jump(); }, keys = e => { if ((e.key === ' ' || e.key === 'ArrowUp') && !e.repeat) { e.preventDefault(); jump(); } };
+  cv.addEventListener('pointerdown', press); addEventListener('keydown', keys); kill = () => { cancelAnimationFrame(raf); removeEventListener('keydown', keys); removeEventListener('resize', size); };
+  const shape = (f, p, w = 3.5) => { g.beginPath(); p(); g.fillStyle = f; g.fill(); if (w) { g.lineWidth = w; g.strokeStyle = I; g.lineJoin = 'round'; g.stroke(); } };
+  const box4 = (x, y, w, h, f) => shape(f, () => g.roundRect(x, y, w, h, 5));
+  const tear = (x, y) => shape('#1a8fd6', () => { g.moveTo(x, y - 14); g.quadraticCurveTo(x + 11, y, x + 9, y + 5); g.arc(x, y + 5, 9, 0, Math.PI); g.quadraticCurveTo(x - 11, y, x, y - 14); g.closePath(); }, 3);
+  const home = (x, [r, w]) => { box4(x, G - 92, 104, 92, w); shape(r, () => { g.moveTo(x - 12, G - 88); g.lineTo(x + 52, G - 140); g.lineTo(x + 116, G - 88); g.closePath(); }); box4(x + 40, G - 44, 26, 44, r); box4(x + 12, G - 72, 20, 20, '#a5e3ff'); box4(x + 74, G - 72, 20, 20, '#a5e3ff'); };
+  const spawn = () => { const k = Math.random(); if (lvl && k > .72) things.push({ k: 'bal', x: W + 40, w: 30, h: 38, up: 92, v: 70 }); else things.push(k < .38 ? { k: 'hyd', x: W + 20, w: 28, h: 42, up: 0 } : { k: 'cone', x: W + 20, w: 34, h: 34, up: 0 }); if (Math.random() < .75) { const h = Math.random() < .5 ? 24 : 96, n = 1 + Math.floor(Math.random() * 3); for (let i = 0; i < n; i++) things.push({ k: 'drop', x: W + 150 + i * 32, w: 18, h: 22, up: h }); } };
+  const frame = now => { raf = requestAnimationFrame(frame); const dt = Math.min(.034, (now - (last || now)) / 1000); last = now; t += dt; const sp = (lvl ? 260 : 215) + t * 3.2; dist += sp * dt; gap -= sp * dt; safe -= dt;
+    y += vy * dt; vy -= 2000 * dt; if (y <= 0) { y = 0; vy = 0; jumps = 0; }
+    if (gap < 0 && t < TIME - 1.5) { spawn(); gap = sp * 1.25 + Math.random() * 190; }
+    for (const o of things) { o.x -= (sp + (o.v || 0)) * dt; const hit = o.x < X + C - 20 && o.x + o.w > X + 18 && o.up < y + C - 12 && o.up + o.h > y + 6; if (!hit || o.off) continue; if (o.k === 'drop') { o.off = 1; got++; plop(); } else if (safe <= 0) { o.off = o.k === 'bal'; life--; safe = 1.3; nope(); const b = cv.getBoundingClientRect(); splash(b.left + X + 30, b.top + G - y - 30, 10); } }
+    things = things.filter(o => o.x > -60 && !o.off);
+    g.fillStyle = '#a9e0ff'; g.fillRect(0, 0, W, H); g.fillStyle = '#fff'; for (let i = 0; i < 4; i++) { const x = ((i * 190 - dist * .12) % 760 + 760) % 760 - 90; g.beginPath(); g.ellipse(x, 48 + i % 2 * 34, 40, 13, 0, 0, 7); g.ellipse(x + 10, 38 + i % 2 * 34, 20, 15, 0, 0, 7); g.fill(); }
+    const L = STOPS.length * 170; STOPS.forEach((s, i) => { const x = ((i * 170 - dist * .45) % L + L) % L - 140; if (x < W + 20) home(x, s.c); });
+    g.fillStyle = '#74c44d'; g.fillRect(0, G - 10, W, 12); g.fillStyle = '#7d7a8c'; g.fillRect(0, G, W, H); g.fillStyle = I; g.fillRect(0, G - 2, W, 4); g.fillStyle = '#fffdf6'; for (let x = -(dist % 70); x < W; x += 70) g.fillRect(x, G + 28, 38, 6);
+    for (const o of things) { const b = G - o.up; if (o.k === 'drop') tear(o.x + 9, b - 11); else if (o.k === 'hyd') { box4(o.x - 5, b - 30, 38, 11, '#c81f42'); box4(o.x + 2, b - 36, 24, 36, '#ff2f55'); shape('#ff2f55', () => g.arc(o.x + 14, b - 35, 12, Math.PI, 0)); } else if (o.k === 'cone') { shape('#ff8a1f', () => { g.moveTo(o.x + 17, b - 36); g.lineTo(o.x + 30, b - 5); g.lineTo(o.x + 4, b - 5); g.closePath(); }); box4(o.x, b - 7, 34, 7, '#ff8a1f'); g.fillStyle = '#fff'; g.fillRect(o.x + 11, b - 19, 12, 5); } else shape('#7a4fd0', () => g.ellipse(o.x + 15, b - 19, 20, 17, 0, 0, 7)); }
+    g.fillStyle = '#1d173340'; g.beginPath(); g.ellipse(X + C / 2, G + 5, 24 - y * .06, 5, 0, 0, 7); g.fill();
+    if (im.complete && (safe <= 0 || Math.floor(t * 10) % 2)) { g.save(); g.translate(X + C / 2, G - y - C / 2 + 4 - (y ? 0 : Math.abs(Math.sin(t * 13)) * 5)); g.rotate(y ? -vy * .00025 : Math.sin(t * 13) * .06); g.drawImage(im, 100, 32, 264, 366, -C * .36, -C / 2, C * .72, C); g.restore(); }
+    for (let i = 0; i < life; i++) tear(20 + i * 24, 26); $('cnt').textContent = `${got} טיפות · ${Math.max(0, Math.ceil(TIME - t))}`;
+    if (life <= 0 || t >= TIME) over(box, life > 0 ? `הגעתם עד הסוף!<br>${got} טיפות` : `אספתם ${got} טיפות!`, got); };
+  window.quizTest.run = () => ({ things, y, X, sp: (lvl ? 260 : 215) + t * 3.2 }); raf = requestAnimationFrame(frame); }
+
+// ---- report
+function report() { show('rep'); const d = ALL.filter(R), one = d.filter(q => R(q).p === 2), miss = d.filter(q => R(q).p < 2);
+  $('rep').innerHTML = `<button class="ib" id="rh" aria-label="חזרה למפה">${$('home').innerHTML}</button><h2>דוח להורים: ${esc(me())}</h2><p>${d.length ? `${one.length} מתוך ${d.length} נכונות בניסיון ראשון. ${d.length < ALL.length ? `עוד לא נענו: ${ALL.length - d.length}.` : 'כל השאלות נענו.'}` : 'עוד לא ענו על שאלות.'}</p>${Object.values(SUBS).map(([n, a]) => `<section class="card"><h3>${n}</h3>${a.map(i => { const s = STOPS[i], x = stat(i); return `<div class="sc"><span>${s.name}</span><div><i style="width:${x.one / x.n * 100}%"></i><i style="width:${x.two / x.n * 100}%"></i></div><b>${x.one}/${x.n}</b></div>`; }).join('')}<small>כחול: ניסיון ראשון. צהוב: אחרי רמז.</small></section>`).join('')}${miss.length ? `<section class="card"><h3>כדאי לחזור על אלה</h3>${miss.map(q => `<div class="miss"><p><b>${q.id}.</b> ${md(q.q)} ${q.x ? md('`' + q.x.replace(/\{_\/_\}/g, '?').replace(/_/g, '?') + '`') : ''}</p><p class="r">נענה: <bdi>${esc(R(q).g)}</bdi></p><p class="g">${R(q).p ? 'תוקן אחרי רמז. ' : ''}פתרון: ${md(q.s)}</p></div>`).join('')}</section>` : ''}<div class="row">${miss.length ? '<button class="go" id="prac">תרגול השאלות האלה</button>' : ''}<button class="go alt" id="copy">העתקת סיכום ל-WhatsApp</button><button class="go alt" id="wipe">איפוס התשובות</button></div>`;
+  $('rh').onclick = map; if (miss.length) $('prac').onclick = () => { queue = miss; ask(miss[0]); };
+  $('copy').onclick = async () => { const t = `Splash-Street Test Prep: ${me()}\n${one.length} מתוך ${d.length} נכונות בניסיון ראשון (מתוך ${ALL.length} שאלות בסך הכול)\n` + Object.values(SUBS).map(([n, a]) => `*${n}*\n` + a.map(i => `${STOPS[i].name}: ${stat(i).one}/${stat(i).n}`).join('\n')).join('\n') + (miss.length ? `\nלחזור על שאלות: ${miss.map(q => q.id).join(', ')}` : ''); try { await navigator.clipboard.writeText(t); $('copy').textContent = 'הועתק'; } catch { $('copy').textContent = 'ההעתקה נחסמה בדפדפן'; } };
+  $('wipe').onclick = () => { if ($('wipe').dataset.y) { S.r = {}; S.best = {}; save(); map(); } else { $('wipe').dataset.y = 1; $('wipe').textContent = 'למחוק את כל התשובות?'; } }; }
+
+$('stops').onclick = e => { const b = e.target.closest('.stop'); if (b) enter(+b.dataset.i); };
+$('subs').onclick = e => { const b = e.target.closest('[data-sub]'); if (b) { const y = scrollY; S.sub = b.dataset.sub; save(); plop(); map(); scrollTo(0, y); document.querySelector(`[data-sub=${S.sub}]`).focus({ preventScroll: true }); } };
+$('play').onclick = () => { const n = nextStop(); n < 0 ? (stop = mine().at(-1), end()) : enter(n); }; $('toRep').onclick = report; $('pl').onclick = players;
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('who2').hidden) { $('who2').hidden = true; $('pl').focus(); } });
+window.quizTest = { stopAt: i => { stop = i; end(); }, ALL, judge, ask, enter, at };
+mute(); map();
+const hot = window.claude?.hot; hot?.snapshot?.(() => ({ P, id: cur && !queue ? cur.id : null })); const back = d => { if (!d?.P?.all?.length) return; P = d.P; S = P.all[P.cur].S; mute(); map(); const q = ALL.find(q => q.id === d.id); if (q && !R(q)) { stop = q.stop; ask(q); } }; hot?.ready ? hot.ready(back) : back(hot?.data);
+}</script></body></html>
