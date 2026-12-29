@@ -25,10 +25,7 @@ bdi{unicode-bidi:isolate;white-space:nowrap;font-weight:700}svg{display:block}
 <style>
 #map header{padding:22px 20px 0;max-width:620px;margin:auto;display:flex;align-items:end;gap:8px}
 #map h1{font-size:clamp(26px,7.6vw,46px)}#map h1 bdi{font-weight:inherit}#map header p{margin:8px 0 18px;font-size:17px}#map header img{width:clamp(120px,34vw,180px);margin-bottom:-10px;flex:none;height:auto}
-#pl{background:var(--paper);border:3px solid var(--ink);border-radius:13px;padding:6px 14px;margin:-6px 0 18px;font-size:16px;max-width:100%;overflow-wrap:anywhere}#pl u{font-weight:500;margin-inline-start:6px;text-underline-offset:3px}
-#who2{position:fixed;inset:0;z-index:20;background:#1d1733b3;display:grid;place-items:center;padding:16px;overflow:auto}#who2 .card{width:min(100%,380px);padding:18px}#who2 h2{font-size:28px;margin-bottom:12px}
-#who2 .p{display:flex;gap:8px;margin-bottom:9px}#who2 .p>:first-child{flex:1;text-align:start;border:3px solid var(--ink);border-radius:13px;padding:8px 14px;background:#fff;overflow-wrap:anywhere}#who2 .p>.on:first-child{background:var(--sun)}#who2 .p small{font-weight:500;display:block;font-size:14px}#who2 .p>:nth-child(2){font-size:14px;font-weight:500;text-decoration:underline;padding:0 6px}
-#who2 form{display:flex;gap:8px;margin-top:14px}#who2 input{flex:1;font:500 17px Rubik,Arial,sans-serif;height:50px;border:3px solid var(--ink);border-radius:13px;padding:0 12px;background:#fff;color:var(--ink)}#who2 input:focus-visible{outline:3px solid var(--water)}#who2 .shut{display:block;margin:12px auto 0;text-decoration:underline;font-weight:500}
+#nl{display:flex;align-items:center;gap:8px;font-weight:700;margin:-6px 0 18px}#nm{flex:1;max-width:190px;height:44px;font:500 17px Rubik,Arial,sans-serif;color:var(--ink);background:var(--paper);border:3px solid var(--ink);border-radius:13px;padding:0 12px}#nm:focus-visible{outline:3px solid var(--water);outline-offset:2px}
 #street{background:var(--grass);border-top:5px solid var(--ink);padding:0 12px 40px}
 #subs{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:620px;margin:18px auto 14px}
 #subs button{padding:12px 8px 13px;display:grid;justify-items:center;gap:5px;background:var(--paper)}#subs button[aria-pressed=true]{background:var(--sun);transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
@@ -44,7 +41,7 @@ li:nth-child(even) .stop>svg{order:3}li:nth-child(even) .mid{order:2}li:nth-chil
 .foot{max-width:620px;margin:auto;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative}
 .drops{display:flex;justify-content:center;gap:3px;margin-top:3px}.drops svg{width:18px;height:22px}
 </style>
-<main id="map"><header><div><h1 lang="en" dir="ltr" style="text-align:right"><bdi>Splash-Street</bdi> Test Prep</h1><p>בוחרים נושא ויוצאים לדרך. בסוף כל תחנה מחכה משחק!</p><button id="pl"></button></div><img src="cat.webp" alt="מיצי החתולה" width="420" height="420"></header>
+<main id="map"><header><div><h1 lang="en" dir="ltr" style="text-align:right"><bdi>Splash-Street</bdi> Test Prep</h1><p>בוחרים נושא ויוצאים לדרך. בסוף כל תחנה מחכה משחק!</p><label id="nl">שם <input id="nm" maxlength="14" autocomplete="off"></label></div><img src="cat.webp" alt="מיצי החתולה" width="420" height="420"></header>
 <div id="street"><div id="subs" role="group" aria-label="במה מתרכזים?"></div><ol id="stops"></ol><div class="foot"><button class="go" id="play"></button><button class="go alt" id="toRep">דוח להורים</button></div></div></main>
 
 <style>
@@ -92,18 +89,14 @@ li:nth-child(even) .stop>svg{order:3}li:nth-child(even) .mid{order:2}li:nth-chil
 .sc{display:grid;grid-template-columns:8.6em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:15px;margin:7px 0}.sc div{height:18px;border:3px solid var(--ink);border-radius:10px;background:#fff;display:flex;overflow:hidden}.sc div i:first-child{background:var(--water)}.sc div i+i{background:var(--sun)}.sc b{direction:ltr;text-align:center}
 .miss{border-top:2px solid #d9d4e3;padding:10px 0;font-size:16px}.miss p{margin:0}.miss .r{color:#b80f35}.miss .g{color:#0b5f3c}
 </style>
-<div id="who2" role="dialog" aria-modal="true" aria-label="מי משחק?" hidden></div>
 <main id="end" hidden></main><main id="rep" hidden></main>
 
 <script src="questions.js"></script>
 <script>{
 const $ = i => document.getElementById(i), KEY = 'mitzi-quiz-1';
-// players on this device, each with their own answers. The first version kept a single player under KEY.
-const KEY2 = 'splash-prep-players', fresh = name => ({ name, S: { r: {}, mute: false } });
-let P = { cur: 0, all: [fresh('שחקן 1')] }; try { const old = JSON.parse(localStorage.getItem(KEY) || 'null'), now = JSON.parse(localStorage.getItem(KEY2) || 'null'); if (now?.all?.length) P = now; else if (old?.r) P.all[0].S = Object.assign(P.all[0].S, old); } catch {}
-let S = (P.all[P.cur] || P.all[P.cur = 0]).S;
-const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`), me = () => P.all[P.cur].name;
-const save = () => { try { localStorage.setItem(KEY2, JSON.stringify(P)); } catch {} };
+let S = { r: {}, mute: false, name: '' }; try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); const many = JSON.parse(localStorage.getItem('splash-prep-players') || 'null'), one = many?.all?.[many.cur]; if (one) { S = Object.assign(S, one.S, { name: one.name === 'שחקן 1' ? '' : one.name }); localStorage.setItem(KEY, JSON.stringify(S)); localStorage.removeItem('splash-prep-players'); } } catch {}
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 const fmt = n => String(n).replace(/\B(?=(\d{3})+$)/g, ',');
 const frs = s => s.replace(/\{([^/}]+)\/([^}]+)\}/g, '<span class="fr"><span>$1</span><span>$2</span></span>');
 const md = s => s.replace(/`([^`]+)`/g, (_, m) => `<bdi dir="ltr">${frs(m.replace(/</g, '&lt;').replace(/>/g, '&gt;'))}</bdi>`);
@@ -126,12 +119,7 @@ let kill = null, tick, sea, cur = null, st = null, stop = 0, queue = null;
 const GEO = 5, SUBS = { math: ['חשבון', [0, 1, 2, 3, 4]], geo: ['גאומטריה', [5, 6]] }, sub = () => SUBS[S.sub] ? S.sub : 'math', mine = () => SUBS[sub()][1];
 const PIC = { math: '<svg viewBox="0 0 100 46" aria-hidden="true"><g fill="none" stroke="#1d1733" stroke-width="13" stroke-linecap="round"><path d="M22 9v28M8 23h28M64 11l24 24M88 11L64 35"/></g><g fill="none" stroke-width="6" stroke-linecap="round"><path d="M22 9v28M8 23h28" stroke="#ff2f55"/><path d="M64 11l24 24M88 11L64 35" stroke="#1a8fd6"/></g></svg>', geo: '<svg viewBox="0 0 100 46" aria-hidden="true"><g stroke="#1d1733" stroke-width="3.5" stroke-linejoin="round"><path d="M4 41L26 5L48 41Z" fill="#8fe0c4"/><path d="M56 16L67 5H96V30L85 41H56Z" fill="#ff8a1f"/><path d="M56 16H85V41M85 16L96 5" fill="none"/></g></svg>' };
 const nextStop = () => mine().find(i => stat(i).d < stat(i).n) ?? -1;
-function players() { const w = $('who2'); w.hidden = false;
-  w.innerHTML = `<div class="card"><h2>מי משחק?</h2>${P.all.map((p, i) => `<div class="p"><button data-p1="${i}" class="${i === P.cur ? 'on' : ''}">${esc(p.name)}<small>${Object.keys(p.S.r).length} מתוך ${ALL.length} שאלות</small></button>${P.all.length > 1 ? `<button data-del="${i}">מחיקה</button>` : ''}</div>`).join('')}<form><input id="nm" maxlength="14" placeholder="שם או כינוי" aria-label="שם השחקן" autocomplete="off"><button class="go">הוספה</button></form><button class="shut">סגירה</button></div>`;
-  const go = i => { P.cur = i; S = P.all[i].S; save(); w.hidden = true; mute(); map(); };
-  w.onclick = e => { const t = e.target.closest('button'), d = t?.dataset; if (e.target === w || t?.className === 'shut') { w.hidden = true; $('pl').focus(); } else if (d?.p1) go(+d.p1); else if (d?.del) { if (!d.y) { d.y = 1; t.textContent = 'בטוח?'; return; } const i = +d.del; P.all.splice(i, 1); if (P.cur > i || P.cur >= P.all.length) P.cur--; P.cur = Math.max(0, P.cur); S = P.all[P.cur].S; save(); mute(); map(); players(); } };
-  w.querySelector('form').onsubmit = e => { e.preventDefault(); const n = $('nm').value.trim(); if (!n) return $('nm').focus(); const only = P.all[0]; if (P.all.length === 1 && only.name === 'שחקן 1' && !Object.keys(only.S.r).length) only.name = n; else P.all.push(fresh(n)); go(P.all.length - 1); }; }
-function map() { show('map'); queue = null; $('pl').innerHTML = `${esc(me())}<u>החלפה</u>`; const now = nextStop();
+function map() { show('map'); queue = null; $('nm').value = S.name; const now = nextStop();
   $('subs').innerHTML = Object.entries(SUBS).map(([k, [n, a]]) => { const d = a.reduce((t, i) => t + stat(i).d, 0), all = a.reduce((t, i) => t + stat(i).n, 0); return `<button class="card" data-sub="${k}" aria-pressed="${k === sub()}">${PIC[k]}<b>${n}</b><small>${d === all ? 'הושלם!' : d ? `${d} מתוך ${all}` : `${all} שאלות`}</small></button>`; }).join('');
   $('stops').innerHTML = mine().map((i, k) => { const s = STOPS[i], x = stat(i), full = x.d === x.n; return `<li><button class="stop ${full ? 'done' : i === now ? 'now' : ''}" data-i="${i}">${house(s.c)}<span class="mid"><i>${k + 1}</i></span><span class="sign card"><b>${s.name}</b><small>${full ? '' : (x.d ? `${x.d} מתוך ${x.n}` : `${x.n} שאלות`) + '<br>'}${full ? 'משחק' : 'ואז'}: ${GAMES[PLAY[i][0]].n}</small>${full ? drops(stars(i)) : ''}</span></button></li>`; }).join('');
   $('play').textContent = now < 0 ? `סיימתם ${SUBS[sub()][0]}! לחגיגה` : mine().some(i => stat(i).d) ? 'ממשיכים' : 'יוצאים לדרך'; }
@@ -259,16 +247,16 @@ function runner(box, lvl) { const cv = document.createElement('canvas'), g = cv.
 
 // ---- report
 function report() { show('rep'); const d = ALL.filter(R), one = d.filter(q => R(q).p === 2), miss = d.filter(q => R(q).p < 2);
-  $('rep').innerHTML = `<button class="ib" id="rh" aria-label="חזרה למפה">${$('home').innerHTML}</button><h2>דוח להורים: ${esc(me())}</h2><p>${d.length ? `${one.length} מתוך ${d.length} נכונות בניסיון ראשון. ${d.length < ALL.length ? `עוד לא נענו: ${ALL.length - d.length}.` : 'כל השאלות נענו.'}` : 'עוד לא ענו על שאלות.'}</p>${Object.values(SUBS).map(([n, a]) => `<section class="card"><h3>${n}</h3>${a.map(i => { const s = STOPS[i], x = stat(i); return `<div class="sc"><span>${s.name}</span><div><i style="width:${x.one / x.n * 100}%"></i><i style="width:${x.two / x.n * 100}%"></i></div><b>${x.one}/${x.n}</b></div>`; }).join('')}<small>כחול: ניסיון ראשון. צהוב: אחרי רמז.</small></section>`).join('')}${miss.length ? `<section class="card"><h3>כדאי לחזור על אלה</h3>${miss.map(q => `<div class="miss"><p><b>${q.id}.</b> ${md(q.q)} ${q.x ? md('`' + q.x.replace(/\{_\/_\}/g, '?').replace(/_/g, '?') + '`') : ''}</p><p class="r">נענה: <bdi>${esc(R(q).g)}</bdi></p><p class="g">${R(q).p ? 'תוקן אחרי רמז. ' : ''}פתרון: ${md(q.s)}</p></div>`).join('')}</section>` : ''}<div class="row">${miss.length ? '<button class="go" id="prac">תרגול השאלות האלה</button>' : ''}<button class="go alt" id="copy">העתקת סיכום ל-WhatsApp</button><button class="go alt" id="wipe">איפוס התשובות</button></div>`;
+  $('rep').innerHTML = `<button class="ib" id="rh" aria-label="חזרה למפה">${$('home').innerHTML}</button><h2>דוח להורים${S.name ? ': ' + esc(S.name) : ''}</h2><p>${d.length ? `${one.length} מתוך ${d.length} נכונות בניסיון ראשון. ${d.length < ALL.length ? `עוד לא נענו: ${ALL.length - d.length}.` : 'כל השאלות נענו.'}` : 'עוד לא ענו על שאלות.'}</p>${Object.values(SUBS).map(([n, a]) => `<section class="card"><h3>${n}</h3>${a.map(i => { const s = STOPS[i], x = stat(i); return `<div class="sc"><span>${s.name}</span><div><i style="width:${x.one / x.n * 100}%"></i><i style="width:${x.two / x.n * 100}%"></i></div><b>${x.one}/${x.n}</b></div>`; }).join('')}<small>כחול: ניסיון ראשון. צהוב: אחרי רמז.</small></section>`).join('')}${miss.length ? `<section class="card"><h3>כדאי לחזור על אלה</h3>${miss.map(q => `<div class="miss"><p><b>${q.id}.</b> ${md(q.q)} ${q.x ? md('`' + q.x.replace(/\{_\/_\}/g, '?').replace(/_/g, '?') + '`') : ''}</p><p class="r">נענה: <bdi>${esc(R(q).g)}</bdi></p><p class="g">${R(q).p ? 'תוקן אחרי רמז. ' : ''}פתרון: ${md(q.s)}</p></div>`).join('')}</section>` : ''}<div class="row">${miss.length ? '<button class="go" id="prac">תרגול השאלות האלה</button>' : ''}<button class="go alt" id="copy">העתקת סיכום ל-WhatsApp</button><button class="go alt" id="wipe">איפוס התשובות</button></div>`;
   $('rh').onclick = map; if (miss.length) $('prac').onclick = () => { queue = miss; ask(miss[0]); };
-  $('copy').onclick = async () => { const t = `Splash-Street Test Prep: ${me()}\n${one.length} מתוך ${d.length} נכונות בניסיון ראשון (מתוך ${ALL.length} שאלות בסך הכול)\n` + Object.values(SUBS).map(([n, a]) => `*${n}*\n` + a.map(i => `${STOPS[i].name}: ${stat(i).one}/${stat(i).n}`).join('\n')).join('\n') + (miss.length ? `\nלחזור על שאלות: ${miss.map(q => q.id).join(', ')}` : ''); try { await navigator.clipboard.writeText(t); $('copy').textContent = 'הועתק'; } catch { $('copy').textContent = 'ההעתקה נחסמה בדפדפן'; } };
+  $('copy').onclick = async () => { const t = `Splash-Street Test Prep${S.name ? ': ' + S.name : ''}\n${one.length} מתוך ${d.length} נכונות בניסיון ראשון (מתוך ${ALL.length} שאלות בסך הכול)\n` + Object.values(SUBS).map(([n, a]) => `*${n}*\n` + a.map(i => `${STOPS[i].name}: ${stat(i).one}/${stat(i).n}`).join('\n')).join('\n') + (miss.length ? `\nלחזור על שאלות: ${miss.map(q => q.id).join(', ')}` : ''); try { await navigator.clipboard.writeText(t); $('copy').textContent = 'הועתק'; } catch { $('copy').textContent = 'ההעתקה נחסמה בדפדפן'; } };
   $('wipe').onclick = () => { if ($('wipe').dataset.y) { S.r = {}; S.best = {}; save(); map(); } else { $('wipe').dataset.y = 1; $('wipe').textContent = 'למחוק את כל התשובות?'; } }; }
 
 $('stops').onclick = e => { const b = e.target.closest('.stop'); if (b) enter(+b.dataset.i); };
 $('subs').onclick = e => { const b = e.target.closest('[data-sub]'); if (b) { const y = scrollY; S.sub = b.dataset.sub; save(); plop(); map(); scrollTo(0, y); document.querySelector(`[data-sub=${S.sub}]`).focus({ preventScroll: true }); } };
-$('play').onclick = () => { const n = nextStop(); n < 0 ? (stop = mine().at(-1), end()) : enter(n); }; $('toRep').onclick = report; $('pl').onclick = players;
-addEventListener('keydown', e => { if (e.key === 'Escape' && !$('who2').hidden) { $('who2').hidden = true; $('pl').focus(); } });
+$('play').onclick = () => { const n = nextStop(); n < 0 ? (stop = mine().at(-1), end()) : enter(n); }; $('toRep').onclick = report;
+$('nm').oninput = e => { S.name = e.target.value.trim(); save(); }; $('nm').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
 window.quizTest = { stopAt: i => { stop = i; end(); }, ALL, judge, ask, enter, at };
 mute(); map();
-const hot = window.claude?.hot; hot?.snapshot?.(() => ({ P, id: cur && !queue ? cur.id : null })); const back = d => { if (!d?.P?.all?.length) return; P = d.P; S = P.all[P.cur].S; mute(); map(); const q = ALL.find(q => q.id === d.id); if (q && !R(q)) { stop = q.stop; ask(q); } }; hot?.ready ? hot.ready(back) : back(hot?.data);
+const hot = window.claude?.hot; hot?.snapshot?.(() => ({ S, id: cur && !queue ? cur.id : null })); const back = d => { if (!d?.S && !d?.P) return; S = Object.assign(S, d.S || d.P.all[d.P.cur].S); mute(); map(); const q = ALL.find(q => q.id === d.id); if (q && !R(q)) { stop = q.stop; ask(q); } }; hot?.ready ? hot.ready(back) : back(hot?.data);
 }</script></body></html>

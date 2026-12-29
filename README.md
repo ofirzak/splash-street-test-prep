@@ -14,4 +14,4 @@ There is no build step and no server. To run it locally: `npx http-server .`
 
 ## Privacy
 
-Names and answers stay in the browser of the device they were entered on. Nothing is sent anywhere. The fonts load from Google Fonts.
+The name and answers stay in the browser of the device they were entered on. Nothing is sent anywhere. The fonts load from Google Fonts.
