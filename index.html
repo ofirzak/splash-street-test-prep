@@ -54,7 +54,7 @@ li:nth-child(even) .stop>svg{order:3}li:nth-child(even) .mid{order:2}li:nth-chil
 .drops{display:flex;justify-content:center;gap:3px;margin-top:3px}.drops svg{width:18px;height:22px}
 </style>
 <main id="map"><header><div><h1>ה' בריבוע</h1><p>חשבון וגאומטריה לכיתה ה'. בסוף כל תחנה מחכה משחק!</p><label id="nl">שם <input id="nm" maxlength="14" autocomplete="off"></label></div><img src="cat.webp" alt="מיצי החתולה" width="420" height="420"></header>
-<div id="street"><div id="tools"><button id="style">שנה סגנון</button><button class="ib mus" aria-label="מוזיקה"></button><button class="ib snd" aria-label="צלילים"></button></div><div id="subs" role="group" aria-label="במה מתרכזים?"></div><ol id="stops"></ol><div class="foot"><button class="go" id="play"></button><button class="go alt" id="toRep">איך התקדמתי?</button></div></div></main>
+<div id="street"><div id="tools"><button id="style">שנה סגנון</button><button class="ib snd" aria-label="צלילים"></button></div><div id="subs" role="group" aria-label="במה מתרכזים?"></div><ol id="stops"></ol><div class="foot"><button class="go" id="play"></button><button class="go alt" id="toRep">איך התקדמתי?</button></div></div></main>
 
 <style>
 #pick{max-width:560px;margin:auto;padding:26px 14px 30px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center}#pick h1{font-size:clamp(38px,12vw,60px);text-align:center}#pick h2{font-size:clamp(20px,5.8vw,26px);text-align:center;margin:8px 0 18px;font-weight:600}
@@ -91,7 +91,7 @@ li:nth-child(even) .stop>svg{order:3}li:nth-child(even) .mid{order:2}li:nth-chil
 #acts{display:flex;gap:10px;margin-top:18px;justify-content:center}#acts .go{flex:1;max-width:300px}#skip{font-weight:500;font-size:16px;padding:0 14px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .drop{position:fixed;z-index:9;border-radius:50% 50% 50% 0;background:var(--water);border:2px solid var(--ink);pointer-events:none}
 </style>
-<main id="quiz" hidden><div class="bar"><button class="ib" id="home" aria-label="חזרה למפה"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M6 9v11h12V9"/></svg></button><div id="pipe"><i></i></div><span id="num"></span><button class="ib mus" aria-label="מוזיקה"></button><button class="ib snd" aria-label="צלילים"></button></div>
+<main id="quiz" hidden><div class="bar"><button class="ib" id="home" aria-label="חזרה למפה"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M6 9v11h12V9"/></svg></button><div id="pipe"><i></i></div><span id="num"></span><button class="ib snd" aria-label="צלילים"></button></div>
 <div id="who"><img src="cat.webp" alt=""><div id="say" aria-live="polite"></div></div>
 <section id="box" class="card"><div id="ask"></div><div id="pic"></div><div id="ex"></div><p id="note"></p><div id="in"></div></section>
 <div id="keys"></div><div id="acts"></div></main>
@@ -110,7 +110,7 @@ li:nth-child(even) .stop>svg{order:3}li:nth-child(even) .mid{order:2}li:nth-chil
 </style>
 <main id="end" hidden></main><main id="rep" hidden></main>
 
-<script src="questions.js?v=9"></script>
+<script src="questions.js?v=10"></script>
 <script>{
 const $ = i => document.getElementById(i), KEY = 'mitzi-quiz-1';
 let S = { r: {}, mute: false, name: '' }; try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); const many = JSON.parse(localStorage.getItem('splash-prep-players') || 'null'), one = many?.all?.[many.cur]; if (one) { S = Object.assign(S, one.S, { name: one.name === 'שחקן 1' ? '' : one.name }); localStorage.setItem(KEY, JSON.stringify(S)); localStorage.removeItem('splash-prep-players'); } } catch {}
@@ -151,33 +151,17 @@ const stat = i => { const a = at(i), d = a.filter(R); return { n: a.length, d: d
 const stars = i => { const s = stat(i), p = (s.one * 2 + s.two) / s.n / 2; return p >= .85 ? 3 : p >= .6 ? 2 : 1; };
 
 // ---- sound
-let ac, out; const audio = () => { try { if (!ac) { try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {} ac = new (window.AudioContext || webkitAudioContext)(); out = ac.createGain(); out.gain.value = 0; out.connect(ac.destination); } if (ac.state !== 'running' && !document.hidden) ac.resume(); } catch {} return ac; };
+let ac; const audio = () => { try { if (!ac) { try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {} ac = new (window.AudioContext || webkitAudioContext)(); } if (ac.state !== 'running' && !document.hidden) ac.resume(); } catch {} return ac; };
 const tone = (to, f, n, d, type, v, end) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, n); if (end) o.frequency.exponentialRampToValueAtTime(end, n + d); g.gain.setValueAtTime(.0001, n); g.gain.linearRampToValueAtTime(v, n + .008); g.gain.exponentialRampToValueAtTime(.0001, n + d); o.connect(g).connect(to); o.start(n); o.stop(n + d + .02); };
 const beep = (f, t, d, type = 'sine', v = .13) => { if (S.mute || !audio()) return; try { tone(ac.destination, f, ac.currentTime + .01 + t, d, type, v * 1.9, f * (type === 'sine' ? 1.5 : .6)); } catch {} };
-// music: chords (semitones from C), a tune in eighth notes (. rests, a-z from C upward), one per look
-const TUNES = {
-  street: { bpm: 104, ch: [[0, 4, 7], [5, 9, 12], [9, 12, 16], [7, 11, 14]], wave: 'triangle', tune: 'h.jl.jh.j.l.mlj.l.jh.eh.f.jfa...h.jl.oq.o.ljl...j.ljh.e.f.ae....', hat: 1 },
-  ball: { bpm: 122, ch: [[9, 12, 16], [5, 9, 12], [0, 4, 7], [7, 11, 14]], wave: 'square', tune: 'll.l.jl.mm.m.lj.hh.h.eh.jj..j...ll.l.jl.qq.o.mq.oo.l.hl.jjj.j...', hat: 1, clap: 1, soft: .42 },
-  glit: { bpm: 92, ch: [[5, 9, 16], [4, 7, 11], [2, 5, 12], [7, 11, 17]], wave: 'sine', tune: 'q...xvq.t...qlo.r...oqr.v...t...x.v.q...v.t.o...r.t.v.o.t.......', bell: 1 },
-  pop: { bpm: 114, ch: [[2, 5, 9], [7, 11, 14], [0, 4, 7], [9, 12, 16]], wave: 'sawtooth', tune: 'c..f.fh..jh.fc....h.jh.f.e......c..f.fh..lj.hj....l.jh.j.h......', hat: 1, clap: 1, soft: .3, funk: 1 } };
-let noise, beat = 0, due = 0, band; const hz = n => 261.63 * 2 ** (n / 12);
-const hiss = (n, d, v, f) => { if (!noise) { noise = ac.createBuffer(1, ac.sampleRate / 4, ac.sampleRate); const c = noise.getChannelData(0); for (let i = 0; i < c.length; i++) c[i] = Math.random() * 2 - 1; } const b = ac.createBufferSource(), h = ac.createBiquadFilter(), g = ac.createGain(); b.buffer = noise; h.type = 'highpass'; h.frequency.value = f; g.gain.setValueAtTime(v, n); g.gain.exponentialRampToValueAtTime(.0001, n + d); b.connect(h).connect(g).connect(out); b.start(n); b.stop(n + d); };
-const strike = (k, n) => { const T = TUNES[look()], e = 30 / T.bpm, i = k % 8, c = T.ch[(k >> 3) % 4], m = T.tune[k % T.tune.length], bass = T.funk ? [1, 0, 0, 1, 0, 1, 1, 0][i] : i % 4 === 0;
-  if (bass) tone(out, hz(c[i === 4 || i === 6 ? 2 : 0] - 24), n, e * 1.5, 'triangle', .34);
-  if (i % 2 || T.bell) tone(out, hz(c[(k * 2 + (k >> 1)) % 3]), n, e * 1.3, 'triangle', .07);
-  if (m && m !== '.') { let p = m.charCodeAt() - 97; if (i % 4 === 0) p = c.flatMap(x => [x - 12, x, x + 12]).sort((a, b) => Math.abs(a - p) - Math.abs(b - p))[0]; const f = hz(p); // strong beats land on the chord
-    tone(out, f, n, e * (T.bell ? 3.4 : 1.6), T.wave, .17 * (T.soft || 1)); if (T.bell) tone(out, f * 2, n, e * 1.6, 'sine', .05); }
-  if (T.hat && i % 2) hiss(n, .05, .05, 7000); if (T.hat && i % 4 === 0) tone(out, 130, n, .16, 'sine', .34, 45); if (T.clap && i % 4 === 2) hiss(n, .13, .14, 1500); };
-// softer while a question is open, off when the page is hidden
-function music() { if (!ac) return; const on = !S.quiet && !document.hidden; out.gain.cancelScheduledValues(ac.currentTime); out.gain.setTargetAtTime(on ? (cur ? .2 : .5) : 0, ac.currentTime, .15); if (!on) { clearInterval(band); band = null; return; } if (band) return; beat = 0; due = ac.currentTime + .1; band = setInterval(() => { if (ac.state !== 'running') return; if (due < ac.currentTime) due = ac.currentTime + .05; while (due < ac.currentTime + .35) { strike(beat++, due); due += 30 / TUNES[look()].bpm; } }, 90); }
-// browsers allow sound only after a touch, so everything starts with the first one
-for (const x of ['pointerup', 'click', 'keydown']) addEventListener(x, () => { if (audio()) music(); }, true); document.addEventListener('visibilitychange', () => { if (!ac) return; music(); document.hidden ? setTimeout(() => document.hidden && ac.suspend(), 400) : ac.resume(); });
+// browsers allow sound only after a touch, so the first one opens it
+for (const x of ['pointerup', 'click', 'keydown']) addEventListener(x, () => { if (!S.mute) audio(); }, true);
 const good = () => [520, 660, 880].forEach((f, i) => beep(f, i * .09, .18)), nope = () => beep(200, 0, .25, 'triangle'), plop = () => beep(300 + Math.random() * 300, 0, .12);
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const splash = (x, y, n = 16) => { if (calm) return; for (let i = 0; i < n; i++) { const e = document.createElement('i'), z = 8 + Math.random() * 14, a = Math.random() * 6.3, d = 50 + Math.random() * 110; e.className = 'drop'; e.style.cssText = `left:${x}px;top:${y}px;width:${z}px;height:${z}px`; document.body.append(e); e.animate([{ transform: 'rotate(-45deg)' }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d - 40}px) rotate(-45deg)` }, { transform: `translate(${Math.cos(a) * d * 1.2}px,${Math.sin(a) * d + 130}px) rotate(-45deg)`, opacity: 0 }], { duration: 750, easing: 'ease-out' }).onfinish = () => e.remove(); } };
 
 // ---- screens
-const show = n => { for (const m of ['pick', 'map', 'quiz', 'end', 'rep']) $(m).hidden = m !== n; clearTimeout(tick); clearInterval(sea); kill?.(); kill = null; if (n !== 'quiz') { cur = null; music(); } scrollTo(0, 0); };
+const show = n => { for (const m of ['pick', 'map', 'quiz', 'end', 'rep']) $(m).hidden = m !== n; clearTimeout(tick); clearInterval(sea); kill?.(); kill = null; if (n !== 'quiz') cur = null; scrollTo(0, 0); };
 let kill = null, tick, sea, cur = null, st = null, stop = 0, queue = null;
 const GEO = 5, SUBS = { math: ['חשבון', [0, 1, 2, 3, 4]], geo: ['גאומטריה', [5, 6]] }, sub = () => SUBS[S.sub] ? S.sub : 'math', mine = () => SUBS[sub()][1];
 const PIC = { math: '<svg viewBox="0 0 100 46" aria-hidden="true"><g fill="none" stroke="#1d1733" stroke-width="13" stroke-linecap="round"><path d="M22 9v28M8 23h28M64 11l24 24M88 11L64 35"/></g><g fill="none" stroke-width="6" stroke-linecap="round"><path d="M22 9v28M8 23h28" stroke="#ff2f55"/><path d="M64 11l24 24M88 11L64 35" stroke="#1a8fd6"/></g></svg>', geo: '<svg viewBox="0 0 100 46" aria-hidden="true"><g stroke="#1d1733" stroke-width="3.5" stroke-linejoin="round"><path d="M4 41L26 5L48 41Z" fill="#8fe0c4"/><path d="M56 16L67 5H96V30L85 41H56Z" fill="#ff8a1f"/><path d="M56 16H85V41M85 16L96 5" fill="none"/></g></svg>' };
@@ -198,7 +182,7 @@ function advance() { const a = list(), i = a.findIndex(q => q.id === cur.id);
 // ---- one question
 const HI = ['קחו את הזמן.', 'סומכת עליכם!', 'אתם יודעים את זה!', 'צעד אחר צעד.', 'אפשר להיעזר בדף ועיפרון.', 'קראו שוב את השאלה, זה עוזר.', 'בלי לחץ, אפשר גם לטעות.'], YES = ['נכון!', 'מעולה!', 'בדיוק!', 'יפה מאוד!', 'ידעתם את זה!'];
 const any = a => a[Math.floor(Math.random() * a.length)];
-function ask(q) { show('quiz'); cur = q; music(); const a = list(), k = a.findIndex(x => x.id === q.id);
+function ask(q) { show('quiz'); cur = q; const a = list(), k = a.findIndex(x => x.id === q.id);
   st = { v: [], f: 0, sel: [], tries: 0, bad: [], over: false, first: '' };
   $('pipe').firstChild.style.width = (queue ? k : a.filter(R).length) / a.length * 100 + '%'; $('num').textContent = `${k + 1}/${a.length}`; $('num').dir = 'ltr';
   say(any(HI)); $('ask').innerHTML = md(q.q); $('pic').innerHTML = q.pic || ''; $('note').textContent = q.note || ''; $('note').hidden = !q.note; $('box').className = 'card';
@@ -230,7 +214,7 @@ function key(c) { if (!cur || st.over || kind() !== 'num') return; const i = st.
 const toggle = (a, b) => { const s = a < b ? a + '-' + b : b + '-' + a; st.sel = st.sel.includes(s) ? st.sel.filter(x => x !== s) : cur.max === 1 ? [s] : [...st.sel, s]; };
 
 $('quiz').addEventListener('click', e => { const t = e.target.closest('button,[data-side]'); if (!t) return; const d = t.dataset;
-  if (t.id === 'home') return map(); if (t.matches('.mus,.snd')) return; if (t.id === 'nx') { clearTimeout(tick); return advance(); } if (t.id === 'skip') return advanceSkip(); if (t.id === 'chk') return check();
+  if (t.id === 'home') return map(); if (t.matches('.snd')) return; if (t.id === 'nx') { clearTimeout(tick); return advance(); } if (t.id === 'skip') return advanceSkip(); if (t.id === 'chk') return check();
   if (st.over) return;
   if (d.k) key(d.k); else if (d.f) { st.f = +d.f; st.fresh = true; draw(); }
   else if (d.o) { const i = +d.o; if (st.bad.includes(i)) return; if (kind() === 'pick') { st.sel = [i]; draw(); check(); } else { st.sel = st.sel.includes(i) ? st.sel.filter(x => x !== i) : [...st.sel, i]; plop(); draw(); } }
@@ -238,8 +222,8 @@ $('quiz').addEventListener('click', e => { const t = e.target.closest('button,[d
   else if (d.side) { const i = +d.side; st.sel = st.sel.includes(i) ? st.sel.filter(x => x !== i) : [...st.sel, i].slice(-2); plop(); draw(); } });
 function advanceSkip() { const a = list(), i = a.findIndex(q => q.id === cur.id), n = [...a.slice(i + 1), ...a.slice(0, i)].find(q => !R(q)); if (n) ask(n); else say('זו השאלה האחרונה בתחנה, ננסה?'); }
 const mute = () => { const x = '<path class="bar2" d="M3 3l18 18"/>', set = (c, off, d) => document.querySelectorAll(c).forEach(b => { b.innerHTML = `<svg viewBox="0 0 24 24">${d}${x}</svg>`; b.classList.toggle('off', off); b.setAttribute('aria-pressed', !off); });
-  set('.mus', !!S.quiet, '<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.8"/><circle cx="17.5" cy="16" r="2.8"/>'); set('.snd', !!S.mute, `<path d="M4 9v6h4l5 4V5L8 9z"/>${S.mute ? '' : '<path d="M16 9q3 3 0 6M19 6q5 6 0 12"/>'}`); };
-document.addEventListener('click', e => { const b = e.target.closest('.mus,.snd'); if (!b) return; if (b.matches('.mus')) S.quiet = !S.quiet; else S.mute = !S.mute; save(); mute(); music(); if (!S.mute) plop(); });
+  set('.snd', !!S.mute, `<path d="M4 9v6h4l5 4V5L8 9z"/>${S.mute ? '' : '<path d="M16 9q3 3 0 6M19 6q5 6 0 12"/>'}`); };
+document.addEventListener('click', e => { const b = e.target.closest('.snd'); if (!b) return; S.mute = !S.mute; save(); mute(); if (!S.mute) plop(); });
 // drawing: tap two points, or drag from one to the other
 let from = null; const spot = e => { const m = $('pad').getScreenCTM().inverse(), p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m); let b = -1, bd = 30; cur.pts.forEach(([x, y], i) => { const d = Math.hypot(x - p.x, y - p.y); if (d < bd) bd = d, b = i; }); return [b, p]; };
 const tapPoint = i => { if (st.p != null && st.p !== i) { toggle(st.p, i); st.p = null; from = null; plop(); } else { st.p = i; from = i; } draw(); };
@@ -326,10 +310,10 @@ $('looks').onclick = e => { const b = e.target.closest('[data-look]'); if (b) { 
 $('subs').onclick = e => { const b = e.target.closest('[data-sub]'); if (b) { const y = scrollY; S.sub = b.dataset.sub; save(); plop(); map(); scrollTo(0, y); document.querySelector(`[data-sub=${S.sub}]`).focus({ preventScroll: true }); } };
 $('play').onclick = () => { const n = nextStop(); n < 0 ? (stop = mine().at(-1), end()) : enter(n); }; $('toRep').onclick = report;
 $('nm').oninput = e => { S.name = e.target.value.trim(); save(); }; $('nm').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
-window.quizTest = { ear: () => { const a = ac.createAnalyser(); out.connect(a); return { a, ac, out }; }, setLook: k => { S.look = k; save(); map(); }, stopAt: i => { stop = i; end(); }, ALL, judge, ask, enter, at };
+window.quizTest = {  setLook: k => { S.look = k; save(); map(); }, stopAt: i => { stop = i; end(); }, ALL, judge, ask, enter, at };
 mute(); S.look ? map() : pick();
 // GitHub Pages lets browsers keep an old copy, so the site asks for the current version and reloads itself when it is behind. Raise VER and version.txt together.
-const VER = '9'; const newer = () => { if (cur || kill || !location.hostname.endsWith('github.io')) return; fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : VER).then(t => { t = t.trim(); if (!cur && !kill && /^\d+$/.test(t) && +t > +VER && !location.search.includes('v=' + t)) location.replace('?v=' + t); }).catch(() => {}); };
+const VER = '10'; const newer = () => { if (cur || kill || !location.hostname.endsWith('github.io')) return; fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : VER).then(t => { t = t.trim(); if (!cur && !kill && /^\d+$/.test(t) && +t > +VER && !location.search.includes('v=' + t)) location.replace('?v=' + t); }).catch(() => {}); };
 newer(); document.addEventListener('visibilitychange', () => { if (!document.hidden) newer(); });
 const hot = window.claude?.hot; hot?.snapshot?.(() => ({ S, id: cur && !queue ? cur.id : null })); const back = d => { if (!d?.S && !d?.P) return; S = Object.assign(S, d.S || d.P.all[d.P.cur].S); mute(); map(); const q = ALL.find(q => q.id === d.id); if (q && !R(q)) { stop = q.stop; ask(q); } }; hot?.ready ? hot.ready(back) : back(hot?.data);
 }</script></body></html>

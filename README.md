@@ -13,8 +13,6 @@ The questions follow a start-of-year grade 5 test by the Institute for the Advan
 
 Four looks, asked for on the first visit and changed from the home screen: street, football, glitter and pop art. Each is a set of CSS variables plus its drawings in `art()`, `badge()` and `orb()`.
 
-The music is written in code (`TUNES` in `index.html`) and plays through Web Audio, with no sound files. Browsers start it only after the first touch.
-
 There is no build step and no server. To run it locally: `npx http-server .`
 
 ## Privacy
