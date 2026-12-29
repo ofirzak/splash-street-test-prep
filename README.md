@@ -6,7 +6,7 @@ The questions follow a start-of-year grade 5 test by the Institute for the Advan
 
 ## Files
 
-- `index.html`: the page, the games and the parents' report.
+- `index.html`: the page, the games and the progress screen.
 - `questions.js`: all the questions, answers, hints and solutions.
 - `cat.webp`: the cat.
 
