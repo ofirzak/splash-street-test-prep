@@ -11,6 +11,8 @@ The questions follow a start-of-year grade 5 test by the Institute for the Advan
 - `cat.webp`: the cat.
 - `version.txt`: the current version number. Raise it together with `VER` in `index.html`, so open copies refresh themselves.
 
+Four looks to choose from on the home screen: street, football, glitter and pop art. Each is a set of CSS variables plus its drawings in `art()`, `badge()` and `orb()`.
+
 There is no build step and no server. To run it locally: `npx http-server .`
 
 ## Privacy
