@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl"><head><meta charset="utf-8"><title>Splash-Street Test Prep</title>
-<meta name="claude:search" content="משחק שאלות בחשבון ובגאומטריה לתחילת כיתה ה', בעברית. בוחרים חשבון או גאומטריה ועוברים תחנות לאורך רחוב עם החתולה מיצי, מקלידים תשובות, מסרטטים קווים, ובסוף כל תחנה משחקים קרב בלוני מים, מבוך או ריצת ארקייד. יש גם מסך התקדמות וארבעה עיצובים: רחוב, כדורגל, נצנצים ופופ-ארט. Hebrew grade 5 maths quiz game with a comic street map.">
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><title>חמש בריבוע</title>
+<meta name="claude:search" content="חמש בריבוע: משחק שאלות בחשבון ובגאומטריה לתחילת כיתה ה', בעברית. בוחרים חשבון או גאומטריה ועוברים תחנות לאורך רחוב עם החתולה מיצי, מקלידים תשובות, מסרטטים קווים, ובסוף כל תחנה משחקים קרב בלוני מים, מבוך או ריצת ארקייד. יש גם מסך התקדמות וארבעה עיצובים: רחוב, כדורגל, נצנצים ופופ-ארט. Hebrew grade 5 maths quiz game with a comic street map.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="תרגול חשבון וגאומטריה לכיתה ה', עם משחק בסוף כל תחנה"><meta property="og:title" content="Splash-Street Test Prep"><meta property="og:description" content="תרגול חשבון וגאומטריה לכיתה ה', עם משחק בסוף כל תחנה"><link rel="icon" href="cat.webp">
+<meta name="description" content="תרגול חשבון וגאומטריה לכיתה ה', עם משחק בסוף כל תחנה"><meta property="og:title" content="חמש בריבוע"><meta property="og:description" content="תרגול חשבון וגאומטריה לכיתה ה', עם משחק בסוף כל תחנה"><link rel="icon" href="cat.webp">
 <link href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Hebrew:wght@600;800&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1d1733;--red:#ff2f55;--sun:#ffd400;--water:#1a8fd6;--sky:#5cc4f5;--mint:#8fe0c4;--paper:#fffdf6;--grass:#74c44d;--go:#0f74b5;--maze:#74c44d;--scene:linear-gradient(#bfe9ff,#5cc4f5 70%,#74c44d 70%);--road:repeating-linear-gradient(#fffdf6 0 22px,#0000 22px 46px) center/6px 100% no-repeat,#7d7a8c;--edge:4px solid var(--ink);--r:22px 26px 20px 24px;--d:"Playpen Sans Hebrew",Rubik,sans-serif}
+:root,[data-th=street]{--ink:#1d1733;--red:#ff2f55;--sun:#ffd400;--water:#1a8fd6;--sky:#5cc4f5;--mint:#8fe0c4;--paper:#fffdf6;--grass:#74c44d;--go:#0f74b5;--maze:#74c44d;--scene:linear-gradient(#bfe9ff,#5cc4f5 70%,#74c44d 70%);--road:repeating-linear-gradient(#fffdf6 0 22px,#0000 22px 46px) center/6px 100% no-repeat,#7d7a8c;--edge:4px solid var(--ink);--r:22px 26px 20px 24px;--d:"Playpen Sans Hebrew",Rubik,sans-serif}
 /* looks: each one changes colours, ground, road, cards and the drawings in art(), badge() and orb() */
 [data-th=ball]{--sky:#5fc068;--grass:#46a851;--sun:#ffe14a;--water:#1c3fa8;--go:#1c3fa8;--mint:#d5f5a8;--maze:repeating-linear-gradient(90deg,#58b862 0 12.5%,#4aab55 12.5% 25%);--scene:linear-gradient(#cfeaff 38%,#58b862 38% 60%,#4aab55 60% 80%,#58b862 80%);--road:linear-gradient(#fff,#fff) center/6px 100% no-repeat;--edge:0;--r:14px}
 [data-th=ball] #street{background:repeating-linear-gradient(#46a851 0 74px,#3d9c48 74px 148px);border-top-color:#fff}
@@ -15,7 +15,7 @@
 [data-th=glit] .go:not(.alt):not(:disabled){background-image:linear-gradient(100deg,#0000 42%,#ffffff40 50%,#0000 58%)}
 [data-th=pop]{--ink:#111;--sky:#ffe100;--grass:#29c5f6;--sun:#ff9ccf;--water:#0050d8;--go:#0050d8;--mint:#8ff0b0;--paper:#fff;--maze:radial-gradient(#ffc400 26%,#0000 29%) 0 0/16px 16px,#ffe100;--scene:radial-gradient(#ffc400 26%,#0000 29%) 0 0/16px 16px,#ffe100;--road:repeating-linear-gradient(45deg,#111 0 13px,#fff 13px 26px);--r:3px}
 [data-th=pop] body{background:radial-gradient(#ffc400 26%,#0000 29%) 0 0/16px 16px,#ffe100}[data-th=pop] #street{background:radial-gradient(#0fa9dc 26%,#0000 29%) 0 0/16px 16px,#29c5f6}
-[data-th=pop] .card{box-shadow:7px 7px 0 var(--ink)}[data-th=pop] :is(.go,.ib,#keys button,.opts button,.tile,.f,#nm){border-radius:3px}[data-th=pop] #map h1{font-size:clamp(22px,6.3vw,40px);transform:rotate(-3deg);background:#fff;border:4px solid;padding:6px 12px;margin-bottom:14px;box-shadow:6px 6px 0 #111}[data-th=pop] .drop{border-radius:50%;background:#ff2f8e}
+[data-th=pop] .card{box-shadow:7px 7px 0 var(--ink)}[data-th=pop] :is(.go,.ib,#keys button,.opts button,.tile,.f,#nm){border-radius:3px}[data-th=pop] #map h1{font-size:clamp(27px,7.8vw,46px);display:inline-block;transform:rotate(-3deg);background:#fff;border:4px solid;padding:6px 12px;margin-bottom:14px;box-shadow:6px 6px 0 #111}[data-th=pop] .drop{border-radius:50%;background:#ff2f8e}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
 html,body{margin:0;min-height:100%}
 body{color-scheme:light;background:var(--sky);color:var(--ink);font:500 17px/1.45 Rubik,Arial,sans-serif;overflow-x:clip}
@@ -34,11 +34,11 @@ bdi{unicode-bidi:isolate;white-space:nowrap;font-weight:700}svg{display:block}
 
 <style>
 #map header{padding:22px 20px 0;max-width:620px;margin:auto;display:flex;align-items:end;gap:8px}
-#map h1{font-size:clamp(26px,7.6vw,46px)}#map h1 bdi{font-weight:inherit}#map header p{margin:8px 0 18px;font-size:17px}#map header img{width:clamp(120px,34vw,180px);margin-bottom:-10px;flex:none;height:auto}
+#map h1{font-size:clamp(30px,8.8vw,54px)}#map h1 bdi{font-weight:inherit}#map header p{margin:8px 0 18px;font-size:17px}#map header img{width:clamp(120px,34vw,180px);margin-bottom:-10px;flex:none;height:auto}
 #nl{display:flex;align-items:center;gap:8px;font-weight:700;margin:-6px 0 18px}#nm{flex:1;max-width:190px;height:44px;font:500 17px Rubik,Arial,sans-serif;color:var(--ink);background:var(--paper);border:3px solid var(--ink);border-radius:13px;padding:0 12px}#nm:focus-visible{outline:3px solid var(--water);outline-offset:2px}
 #street{background:var(--grass);border-top:5px solid var(--ink);padding:0 12px 40px}
-#looks{max-width:620px;margin:16px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-#looks button{background:var(--paper);border:3px solid var(--ink);border-radius:12px;padding:6px 2px 7px;font:700 14px/1.2 Rubik,Arial,sans-serif}#looks svg{height:34px;margin:0 auto 3px}#looks [aria-pressed=true]{background:var(--sun);box-shadow:0 0 0 3px var(--ink)}
+#tools{max-width:620px;margin:16px auto 0;display:flex;gap:8px;justify-content:center}#style{background:var(--paper);border:3px solid var(--ink);border-radius:13px;padding:6px 18px}
+.ib.off svg{opacity:.45}.ib .bar2{display:none}.ib.off .bar2{display:block}
 #subs{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:620px;margin:18px auto 14px}
 #subs button{padding:12px 8px 13px;display:grid;justify-items:center;gap:5px;background:var(--paper)}#subs button[aria-pressed=true]{background:var(--sun);transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
 #subs svg{height:46px}#subs b{font:800 clamp(20px,5.8vw,26px)/1.1 var(--d)}#subs small{font-size:14px;font-weight:500}
@@ -53,8 +53,15 @@ li:nth-child(even) .stop>svg{order:3}li:nth-child(even) .mid{order:2}li:nth-chil
 .foot{max-width:620px;margin:auto;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative}
 .drops{display:flex;justify-content:center;gap:3px;margin-top:3px}.drops svg{width:18px;height:22px}
 </style>
-<main id="map"><header><div><h1 lang="en" dir="ltr" style="text-align:right"><bdi>Splash-Street</bdi> Test Prep</h1><p>בוחרים נושא ויוצאים לדרך. בסוף כל תחנה מחכה משחק!</p><label id="nl">שם <input id="nm" maxlength="14" autocomplete="off"></label></div><img src="cat.webp" alt="מיצי החתולה" width="420" height="420"></header>
-<div id="street"><div id="looks" role="group" aria-label="עיצוב"></div><div id="subs" role="group" aria-label="במה מתרכזים?"></div><ol id="stops"></ol><div class="foot"><button class="go" id="play"></button><button class="go alt" id="toRep">איך התקדמתי?</button></div></div></main>
+<main id="map"><header><div><h1>חמש בריבוע</h1><p>חשבון וגאומטריה לכיתה ה'. בסוף כל תחנה מחכה משחק!</p><label id="nl">שם <input id="nm" maxlength="14" autocomplete="off"></label></div><img src="cat.webp" alt="מיצי החתולה" width="420" height="420"></header>
+<div id="street"><div id="tools"><button id="style">שנה סגנון</button><button class="ib mus" aria-label="מוזיקה"></button><button class="ib snd" aria-label="צלילים"></button></div><div id="subs" role="group" aria-label="במה מתרכזים?"></div><ol id="stops"></ol><div class="foot"><button class="go" id="play"></button><button class="go alt" id="toRep">איך התקדמתי?</button></div></div></main>
+
+<style>
+#pick{max-width:560px;margin:auto;padding:26px 14px 30px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center}#pick h1{font-size:clamp(38px,12vw,60px);text-align:center}#pick h2{font-size:clamp(20px,5.8vw,26px);text-align:center;margin:8px 0 18px;font-weight:600}
+#looks{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px}#looks button{color:var(--ink);background:var(--scene);padding:18px 8px 0;display:flex;flex-direction:column;align-items:center;overflow:hidden}#looks svg{width:min(76%,150px)}
+#looks b{align-self:stretch;margin:12px -8px 0;padding:9px 4px 11px;background:var(--paper);border-top:4px solid var(--ink);font:800 clamp(19px,5.6vw,24px)/1.15 var(--d)}#looks [aria-pressed=true] b{background:var(--sun)}
+</style>
+<main id="pick" hidden><h1>חמש בריבוע</h1><h2>באיזה סגנון משחקים?</h2><div id="looks"></div></main>
 
 <style>
 #quiz{max-width:560px;margin:auto;padding:10px 12px 24px;min-height:100vh;min-height:100dvh}
@@ -84,7 +91,7 @@ li:nth-child(even) .stop>svg{order:3}li:nth-child(even) .mid{order:2}li:nth-chil
 #acts{display:flex;gap:10px;margin-top:18px;justify-content:center}#acts .go{flex:1;max-width:300px}#skip{font-weight:500;font-size:16px;padding:0 14px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .drop{position:fixed;z-index:9;border-radius:50% 50% 50% 0;background:var(--water);border:2px solid var(--ink);pointer-events:none}
 </style>
-<main id="quiz" hidden><div class="bar"><button class="ib" id="home" aria-label="חזרה למפה"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M6 9v11h12V9"/></svg></button><div id="pipe"><i></i></div><span id="num"></span><button class="ib" id="snd" aria-label="צלילים"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="wave" d="M16 9q3 3 0 6M19 6q5 6 0 12"/></svg></button></div>
+<main id="quiz" hidden><div class="bar"><button class="ib" id="home" aria-label="חזרה למפה"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M6 9v11h12V9"/></svg></button><div id="pipe"><i></i></div><span id="num"></span><button class="ib mus" aria-label="מוזיקה"></button><button class="ib snd" aria-label="צלילים"></button></div>
 <div id="who"><img src="cat.webp" alt=""><div id="say" aria-live="polite"></div></div>
 <section id="box" class="card"><div id="ask"></div><div id="pic"></div><div id="ex"></div><p id="note"></p><div id="in"></div></section>
 <div id="keys"></div><div id="acts"></div></main>
@@ -103,7 +110,7 @@ li:nth-child(even) .stop>svg{order:3}li:nth-child(even) .mid{order:2}li:nth-chil
 </style>
 <main id="end" hidden></main><main id="rep" hidden></main>
 
-<script src="questions.js?v=7"></script>
+<script src="questions.js?v=8"></script>
 <script>{
 const $ = i => document.getElementById(i), KEY = 'mitzi-quiz-1';
 let S = { r: {}, mute: false, name: '' }; try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); const many = JSON.parse(localStorage.getItem('splash-prep-players') || 'null'), one = many?.all?.[many.cur]; if (one) { S = Object.assign(S, one.S, { name: one.name === 'שחקן 1' ? '' : one.name }); localStorage.setItem(KEY, JSON.stringify(S)); localStorage.removeItem('splash-prep-players'); } } catch {}
@@ -144,22 +151,44 @@ const stat = i => { const a = at(i), d = a.filter(R); return { n: a.length, d: d
 const stars = i => { const s = stat(i), p = (s.one * 2 + s.two) / s.n / 2; return p >= .85 ? 3 : p >= .6 ? 2 : 1; };
 
 // ---- sound
-let ac; const beep = (f, t, d, type = 'sine', v = .13) => { if (S.mute) return; try { ac ??= new (window.AudioContext || webkitAudioContext)(); ac.resume(); const o = ac.createOscillator(), g = ac.createGain(), n = ac.currentTime + t; o.type = type; o.frequency.setValueAtTime(f, n); o.frequency.exponentialRampToValueAtTime(f * (type === 'sine' ? 1.5 : .6), n + d); g.gain.setValueAtTime(v, n); g.gain.exponentialRampToValueAtTime(.001, n + d); o.connect(g).connect(ac.destination); o.start(n); o.stop(n + d); } catch {} };
+let ac, out; const audio = () => { try { if (!ac) { try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {} ac = new (window.AudioContext || webkitAudioContext)(); out = ac.createGain(); out.gain.value = 0; out.connect(ac.destination); } if (ac.state !== 'running' && !document.hidden) ac.resume(); } catch {} return ac; };
+const tone = (to, f, n, d, type, v, end) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, n); if (end) o.frequency.exponentialRampToValueAtTime(end, n + d); g.gain.setValueAtTime(.0001, n); g.gain.linearRampToValueAtTime(v, n + .008); g.gain.exponentialRampToValueAtTime(.0001, n + d); o.connect(g).connect(to); o.start(n); o.stop(n + d + .02); };
+const beep = (f, t, d, type = 'sine', v = .13) => { if (S.mute || !audio()) return; try { tone(ac.destination, f, ac.currentTime + .01 + t, d, type, v * 1.9, f * (type === 'sine' ? 1.5 : .6)); } catch {} };
+// music: chords (semitones from C), a tune in eighth notes (. rests, a-z from C upward), one per look
+const TUNES = {
+  street: { bpm: 104, ch: [[0, 4, 7], [5, 9, 12], [9, 12, 16], [7, 11, 14]], wave: 'triangle', tune: 'h.jl.jh.j.l.mlj.l.jh.eh.f.jfa...h.jl.oq.o.ljl...j.ljh.e.f.ae....', hat: 1 },
+  ball: { bpm: 122, ch: [[9, 12, 16], [5, 9, 12], [0, 4, 7], [7, 11, 14]], wave: 'square', tune: 'll.l.jl.mm.m.lj.hh.h.eh.jj..j...ll.l.jl.qq.o.mq.oo.l.hl.jjj.j...', hat: 1, clap: 1, soft: .42 },
+  glit: { bpm: 92, ch: [[5, 9, 16], [4, 7, 11], [2, 5, 12], [7, 11, 17]], wave: 'sine', tune: 'q...xvq.t...qlo.r...oqr.v...t...x.v.q...v.t.o...r.t.v.o.t.......', bell: 1 },
+  pop: { bpm: 114, ch: [[2, 5, 9], [7, 11, 14], [0, 4, 7], [9, 12, 16]], wave: 'sawtooth', tune: 'c..f.fh..jh.fc....h.jh.f.e......c..f.fh..lj.hj....l.jh.j.h......', hat: 1, clap: 1, soft: .3, funk: 1 } };
+let noise, beat = 0, due = 0, band; const hz = n => 261.63 * 2 ** (n / 12);
+const hiss = (n, d, v, f) => { if (!noise) { noise = ac.createBuffer(1, ac.sampleRate / 4, ac.sampleRate); const c = noise.getChannelData(0); for (let i = 0; i < c.length; i++) c[i] = Math.random() * 2 - 1; } const b = ac.createBufferSource(), h = ac.createBiquadFilter(), g = ac.createGain(); b.buffer = noise; h.type = 'highpass'; h.frequency.value = f; g.gain.setValueAtTime(v, n); g.gain.exponentialRampToValueAtTime(.0001, n + d); b.connect(h).connect(g).connect(out); b.start(n); b.stop(n + d); };
+const strike = (k, n) => { const T = TUNES[look()], e = 30 / T.bpm, i = k % 8, c = T.ch[(k >> 3) % 4], m = T.tune[k % T.tune.length], bass = T.funk ? [1, 0, 0, 1, 0, 1, 1, 0][i] : i % 4 === 0;
+  if (bass) tone(out, hz(c[i === 4 || i === 6 ? 2 : 0] - 24), n, e * 1.5, 'triangle', .34);
+  if (i % 2 || T.bell) tone(out, hz(c[(k * 2 + (k >> 1)) % 3]), n, e * 1.3, 'triangle', .07);
+  if (m && m !== '.') { let p = m.charCodeAt() - 97; if (i % 4 === 0) p = c.flatMap(x => [x - 12, x, x + 12]).sort((a, b) => Math.abs(a - p) - Math.abs(b - p))[0]; const f = hz(p); // strong beats land on the chord
+    tone(out, f, n, e * (T.bell ? 3.4 : 1.6), T.wave, .17 * (T.soft || 1)); if (T.bell) tone(out, f * 2, n, e * 1.6, 'sine', .05); }
+  if (T.hat && i % 2) hiss(n, .05, .05, 7000); if (T.hat && i % 4 === 0) tone(out, 130, n, .16, 'sine', .34, 45); if (T.clap && i % 4 === 2) hiss(n, .13, .14, 1500); };
+// softer while a question is open, off when the page is hidden
+function music() { if (!ac) return; const on = !S.quiet && !document.hidden; out.gain.cancelScheduledValues(ac.currentTime); out.gain.setTargetAtTime(on ? (cur ? .2 : .5) : 0, ac.currentTime, .15); if (!on) { clearInterval(band); band = null; return; } if (band) return; beat = 0; due = ac.currentTime + .1; band = setInterval(() => { if (ac.state !== 'running') return; if (due < ac.currentTime) due = ac.currentTime + .05; while (due < ac.currentTime + .35) { strike(beat++, due); due += 30 / TUNES[look()].bpm; } }, 90); }
+// browsers allow sound only after a touch, so everything starts with the first one
+for (const x of ['pointerup', 'click', 'keydown']) addEventListener(x, () => { if (audio()) music(); }, true); document.addEventListener('visibilitychange', () => { if (!ac) return; music(); document.hidden ? setTimeout(() => document.hidden && ac.suspend(), 400) : ac.resume(); });
 const good = () => [520, 660, 880].forEach((f, i) => beep(f, i * .09, .18)), nope = () => beep(200, 0, .25, 'triangle'), plop = () => beep(300 + Math.random() * 300, 0, .12);
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const splash = (x, y, n = 16) => { if (calm) return; for (let i = 0; i < n; i++) { const e = document.createElement('i'), z = 8 + Math.random() * 14, a = Math.random() * 6.3, d = 50 + Math.random() * 110; e.className = 'drop'; e.style.cssText = `left:${x}px;top:${y}px;width:${z}px;height:${z}px`; document.body.append(e); e.animate([{ transform: 'rotate(-45deg)' }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d - 40}px) rotate(-45deg)` }, { transform: `translate(${Math.cos(a) * d * 1.2}px,${Math.sin(a) * d + 130}px) rotate(-45deg)`, opacity: 0 }], { duration: 750, easing: 'ease-out' }).onfinish = () => e.remove(); } };
 
 // ---- screens
-const show = n => { for (const m of ['map', 'quiz', 'end', 'rep']) $(m).hidden = m !== n; clearTimeout(tick); clearInterval(sea); kill?.(); kill = null; if (n !== 'quiz') cur = null; scrollTo(0, 0); };
+const show = n => { for (const m of ['pick', 'map', 'quiz', 'end', 'rep']) $(m).hidden = m !== n; clearTimeout(tick); clearInterval(sea); kill?.(); kill = null; if (n !== 'quiz') { cur = null; music(); } scrollTo(0, 0); };
 let kill = null, tick, sea, cur = null, st = null, stop = 0, queue = null;
 const GEO = 5, SUBS = { math: ['חשבון', [0, 1, 2, 3, 4]], geo: ['גאומטריה', [5, 6]] }, sub = () => SUBS[S.sub] ? S.sub : 'math', mine = () => SUBS[sub()][1];
 const PIC = { math: '<svg viewBox="0 0 100 46" aria-hidden="true"><g fill="none" stroke="#1d1733" stroke-width="13" stroke-linecap="round"><path d="M22 9v28M8 23h28M64 11l24 24M88 11L64 35"/></g><g fill="none" stroke-width="6" stroke-linecap="round"><path d="M22 9v28M8 23h28" stroke="#ff2f55"/><path d="M64 11l24 24M88 11L64 35" stroke="#1a8fd6"/></g></svg>', geo: '<svg viewBox="0 0 100 46" aria-hidden="true"><g stroke="#1d1733" stroke-width="3.5" stroke-linejoin="round"><path d="M4 41L26 5L48 41Z" fill="#8fe0c4"/><path d="M56 16L67 5H96V30L85 41H56Z" fill="#ff8a1f"/><path d="M56 16H85V41M85 16L96 5" fill="none"/></g></svg>' };
 const nextStop = () => mine().find(i => stat(i).d < stat(i).n) ?? -1;
 const dress = () => { document.documentElement.dataset.th = look(); };
-function map() { show('map'); queue = null; dress(); $('looks').innerHTML = Object.entries(LOOKS).map(([k, l], i) => `<button data-look="${k}" aria-pressed="${k === look()}">${art(STOPS[[1, 0, 2, 5][i]].c, i === 3 ? 0 : i, k)}${l.n}</button>`).join(''); $('nm').value = S.name; const now = nextStop();
+function map() { show('map'); queue = null; dress();  $('nm').value = S.name; const now = nextStop();
   $('subs').innerHTML = Object.entries(SUBS).map(([k, [n, a]]) => { const d = a.reduce((t, i) => t + stat(i).d, 0), all = a.reduce((t, i) => t + stat(i).n, 0); return `<button class="card" data-sub="${k}" aria-pressed="${k === sub()}">${PIC[k]}<b>${n}</b><small>${d === all ? 'הושלם!' : d ? `${d} מתוך ${all}` : `${all} שאלות`}</small></button>`; }).join('');
   $('stops').innerHTML = mine().map((i, k) => { const s = STOPS[i], x = stat(i), full = x.d === x.n; return `<li><button class="stop ${full ? 'done' : i === now ? 'now' : ''}" data-i="${i}">${art(s.c, i)}<span class="mid"><i>${k + 1}</i></span><span class="sign card"><b>${s.name}</b><small>${full ? '' : (x.d ? `${x.d} מתוך ${x.n}` : `${x.n} שאלות`) + '<br>'}${full ? 'משחק' : 'ואז'}: ${gameName(i)}</small>${full ? drops(stars(i)) : ''}</span></button></li>`; }).join('');
   $('play').textContent = now < 0 ? `סיימתם ${SUBS[sub()][0]}! לחגיגה` : mine().some(i => stat(i).d) ? 'ממשיכים' : 'יוצאים לדרך'; }
+// the look is asked for once, on the first visit, and again from the button on the home screen
+function pick() { show('pick'); dress(); $('looks').innerHTML = Object.entries(LOOKS).map(([k, l], i) => `<button class="card" data-th="${k}" data-look="${k}" aria-pressed="${k === S.look}">${art(STOPS[[1, 0, 2, 5][i]].c, i === 3 ? 0 : i, k)}<b>${l.n}</b></button>`).join(''); }
 function enter(i) { stop = i; S.sub = i < GEO ? 'math' : 'geo'; save(); queue = null; const q = at(i).find(q => !R(q)); q ? ask(q) : end(); }
 const list = () => queue || at(stop);
 function advance() { const a = list(), i = a.findIndex(q => q.id === cur.id);
@@ -169,7 +198,7 @@ function advance() { const a = list(), i = a.findIndex(q => q.id === cur.id);
 // ---- one question
 const HI = ['קחו את הזמן.', 'סומכת עליכם!', 'אתם יודעים את זה!', 'צעד אחר צעד.', 'אפשר להיעזר בדף ועיפרון.', 'קראו שוב את השאלה, זה עוזר.', 'בלי לחץ, אפשר גם לטעות.'], YES = ['נכון!', 'מעולה!', 'בדיוק!', 'יפה מאוד!', 'ידעתם את זה!'];
 const any = a => a[Math.floor(Math.random() * a.length)];
-function ask(q) { show('quiz'); cur = q; const a = list(), k = a.findIndex(x => x.id === q.id);
+function ask(q) { show('quiz'); cur = q; music(); const a = list(), k = a.findIndex(x => x.id === q.id);
   st = { v: [], f: 0, sel: [], tries: 0, bad: [], over: false, first: '' };
   $('pipe').firstChild.style.width = (queue ? k : a.filter(R).length) / a.length * 100 + '%'; $('num').textContent = `${k + 1}/${a.length}`; $('num').dir = 'ltr';
   say(any(HI)); $('ask').innerHTML = md(q.q); $('pic').innerHTML = q.pic || ''; $('note').textContent = q.note || ''; $('note').hidden = !q.note; $('box').className = 'card';
@@ -201,14 +230,16 @@ function key(c) { if (!cur || st.over || kind() !== 'num') return; const i = st.
 const toggle = (a, b) => { const s = a < b ? a + '-' + b : b + '-' + a; st.sel = st.sel.includes(s) ? st.sel.filter(x => x !== s) : cur.max === 1 ? [s] : [...st.sel, s]; };
 
 $('quiz').addEventListener('click', e => { const t = e.target.closest('button,[data-side]'); if (!t) return; const d = t.dataset;
-  if (t.id === 'home') return map(); if (t.id === 'snd') { S.mute = !S.mute; save(); return mute(); } if (t.id === 'nx') { clearTimeout(tick); return advance(); } if (t.id === 'skip') return advanceSkip(); if (t.id === 'chk') return check();
+  if (t.id === 'home') return map(); if (t.matches('.mus,.snd')) return; if (t.id === 'nx') { clearTimeout(tick); return advance(); } if (t.id === 'skip') return advanceSkip(); if (t.id === 'chk') return check();
   if (st.over) return;
   if (d.k) key(d.k); else if (d.f) { st.f = +d.f; st.fresh = true; draw(); }
   else if (d.o) { const i = +d.o; if (st.bad.includes(i)) return; if (kind() === 'pick') { st.sel = [i]; draw(); check(); } else { st.sel = st.sel.includes(i) ? st.sel.filter(x => x !== i) : [...st.sel, i]; plop(); draw(); } }
   else if (d.add) { if (!st.sel.includes(+d.add)) st.sel.push(+d.add); plop(); draw(); } else if (d.un) { st.sel.splice(+d.un, 1); draw(); }
   else if (d.side) { const i = +d.side; st.sel = st.sel.includes(i) ? st.sel.filter(x => x !== i) : [...st.sel, i].slice(-2); plop(); draw(); } });
 function advanceSkip() { const a = list(), i = a.findIndex(q => q.id === cur.id), n = [...a.slice(i + 1), ...a.slice(0, i)].find(q => !R(q)); if (n) ask(n); else say('זו השאלה האחרונה בתחנה, ננסה?'); }
-const mute = () => { $('wave').style.opacity = S.mute ? 0 : 1; $('snd').setAttribute('aria-pressed', !S.mute); };
+const mute = () => { const x = '<path class="bar2" d="M3 3l18 18"/>', set = (c, off, d) => document.querySelectorAll(c).forEach(b => { b.innerHTML = `<svg viewBox="0 0 24 24">${d}${x}</svg>`; b.classList.toggle('off', off); b.setAttribute('aria-pressed', !off); });
+  set('.mus', !!S.quiet, '<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.8"/><circle cx="17.5" cy="16" r="2.8"/>'); set('.snd', !!S.mute, `<path d="M4 9v6h4l5 4V5L8 9z"/>${S.mute ? '' : '<path d="M16 9q3 3 0 6M19 6q5 6 0 12"/>'}`); };
+document.addEventListener('click', e => { const b = e.target.closest('.mus,.snd'); if (!b) return; if (b.matches('.mus')) S.quiet = !S.quiet; else S.mute = !S.mute; save(); mute(); music(); if (!S.mute) plop(); });
 // drawing: tap two points, or drag from one to the other
 let from = null; const spot = e => { const m = $('pad').getScreenCTM().inverse(), p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m); let b = -1, bd = 30; cur.pts.forEach(([x, y], i) => { const d = Math.hypot(x - p.x, y - p.y); if (d < bd) bd = d, b = i; }); return [b, p]; };
 const tapPoint = i => { if (st.p != null && st.p !== i) { toggle(st.p, i); st.p = null; from = null; plop(); } else { st.p = i; from = i; } draw(); };
@@ -287,18 +318,18 @@ function runner(box, lvl) { const cv = document.createElement('canvas'), g = cv.
 function report() { show('rep'); const d = ALL.filter(R), one = d.filter(q => R(q).p === 2), miss = d.filter(q => R(q).p < 2);
   $('rep').innerHTML = `<button class="ib" id="rh" aria-label="חזרה למפה">${$('home').innerHTML}</button><h2>איך התקדמתי?</h2><p>${S.name ? `<b>${esc(S.name)}:</b> ` : ''}${d.length ? `${one.length} מתוך ${d.length} נכונות בניסיון ראשון. ${d.length < ALL.length ? `עוד לא נענו: ${ALL.length - d.length}.` : 'כל השאלות נענו.'}` : 'עוד לא ענו על שאלות.'}</p>${Object.values(SUBS).map(([n, a]) => `<section class="card"><h3>${n}</h3>${a.map(i => { const s = STOPS[i], x = stat(i); return `<div class="sc"><span>${s.name}</span><div><i style="width:${x.one / x.n * 100}%"></i><i style="width:${x.two / x.n * 100}%"></i></div><b>${x.one}/${x.n}</b></div>`; }).join('')}<small>כחול: ניסיון ראשון. צהוב: אחרי רמז.</small></section>`).join('')}${miss.length ? `<section class="card"><h3>כדאי לחזור על אלה</h3>${miss.map(q => `<div class="miss"><p><b>${q.id}.</b> ${md(q.q)} ${q.x ? md('`' + q.x.replace(/\{_\/_\}/g, '?').replace(/_/g, '?') + '`') : ''}</p><p class="r">נענה: <bdi>${esc(R(q).g)}</bdi></p><p class="g">${R(q).p ? 'תוקן אחרי רמז. ' : ''}פתרון: ${md(q.s)}</p></div>`).join('')}</section>` : ''}<div class="row">${miss.length ? '<button class="go" id="prac">תרגול השאלות האלה</button>' : ''}<button class="go alt" id="copy">העתקת סיכום ל-WhatsApp</button><button class="go alt" id="wipe">איפוס התשובות</button></div>`;
   $('rh').onclick = map; if (miss.length) $('prac').onclick = () => { queue = miss; ask(miss[0]); };
-  $('copy').onclick = async () => { const t = `Splash-Street Test Prep${S.name ? ': ' + S.name : ''}\n${one.length} מתוך ${d.length} נכונות בניסיון ראשון (מתוך ${ALL.length} שאלות בסך הכול)\n` + Object.values(SUBS).map(([n, a]) => `*${n}*\n` + a.map(i => `${STOPS[i].name}: ${stat(i).one}/${stat(i).n}`).join('\n')).join('\n') + (miss.length ? `\nלחזור על שאלות: ${miss.map(q => q.id).join(', ')}` : ''); try { await navigator.clipboard.writeText(t); $('copy').textContent = 'הועתק'; } catch { $('copy').textContent = 'ההעתקה נחסמה בדפדפן'; } };
+  $('copy').onclick = async () => { const t = `חמש בריבוע${S.name ? ': ' + S.name : ''}\n${one.length} מתוך ${d.length} נכונות בניסיון ראשון (מתוך ${ALL.length} שאלות בסך הכול)\n` + Object.values(SUBS).map(([n, a]) => `*${n}*\n` + a.map(i => `${STOPS[i].name}: ${stat(i).one}/${stat(i).n}`).join('\n')).join('\n') + (miss.length ? `\nלחזור על שאלות: ${miss.map(q => q.id).join(', ')}` : ''); try { await navigator.clipboard.writeText(t); $('copy').textContent = 'הועתק'; } catch { $('copy').textContent = 'ההעתקה נחסמה בדפדפן'; } };
   $('wipe').onclick = () => { if ($('wipe').dataset.y) { S.r = {}; S.best = {}; save(); map(); } else { $('wipe').dataset.y = 1; $('wipe').textContent = 'למחוק את כל התשובות?'; } }; }
 
 $('stops').onclick = e => { const b = e.target.closest('.stop'); if (b) enter(+b.dataset.i); };
-$('looks').onclick = e => { const b = e.target.closest('[data-look]'); if (b) { const y = scrollY; S.look = b.dataset.look; save(); plop(); map(); scrollTo(0, y); document.querySelector(`[data-look=${S.look}]`).focus({ preventScroll: true }); } };
+$('looks').onclick = e => { const b = e.target.closest('[data-look]'); if (b) { S.look = b.dataset.look; save(); plop(); map(); } }; $('style').onclick = pick;
 $('subs').onclick = e => { const b = e.target.closest('[data-sub]'); if (b) { const y = scrollY; S.sub = b.dataset.sub; save(); plop(); map(); scrollTo(0, y); document.querySelector(`[data-sub=${S.sub}]`).focus({ preventScroll: true }); } };
 $('play').onclick = () => { const n = nextStop(); n < 0 ? (stop = mine().at(-1), end()) : enter(n); }; $('toRep').onclick = report;
 $('nm').oninput = e => { S.name = e.target.value.trim(); save(); }; $('nm').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
-window.quizTest = { setLook: k => { S.look = k; save(); map(); }, stopAt: i => { stop = i; end(); }, ALL, judge, ask, enter, at };
-mute(); map();
+window.quizTest = { ear: () => { const a = ac.createAnalyser(); out.connect(a); return { a, ac, out }; }, setLook: k => { S.look = k; save(); map(); }, stopAt: i => { stop = i; end(); }, ALL, judge, ask, enter, at };
+mute(); S.look ? map() : pick();
 // GitHub Pages lets browsers keep an old copy, so the site asks for the current version and reloads itself when it is behind. Raise VER and version.txt together.
-const VER = '7'; const newer = () => { if (cur || kill || !location.hostname.endsWith('github.io')) return; fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : VER).then(t => { t = t.trim(); if (!cur && !kill && /^\d+$/.test(t) && +t > +VER && !location.search.includes('v=' + t)) location.replace('?v=' + t); }).catch(() => {}); };
+const VER = '8'; const newer = () => { if (cur || kill || !location.hostname.endsWith('github.io')) return; fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : VER).then(t => { t = t.trim(); if (!cur && !kill && /^\d+$/.test(t) && +t > +VER && !location.search.includes('v=' + t)) location.replace('?v=' + t); }).catch(() => {}); };
 newer(); document.addEventListener('visibilitychange', () => { if (!document.hidden) newer(); });
 const hot = window.claude?.hot; hot?.snapshot?.(() => ({ S, id: cur && !queue ? cur.id : null })); const back = d => { if (!d?.S && !d?.P) return; S = Object.assign(S, d.S || d.P.all[d.P.cur].S); mute(); map(); const q = ALL.find(q => q.id === d.id); if (q && !R(q)) { stop = q.stop; ask(q); } }; hot?.ready ? hot.ready(back) : back(hot?.data);
 }</script></body></html>
