@@ -101,7 +101,7 @@ li:nth-child(even) .stop>svg{order:3}li:nth-child(even) .mid{order:2}li:nth-chil
 </style>
 <main id="end" hidden></main><main id="rep" hidden></main>
 
-<script src="questions.js"></script>
+<script src="questions.js?v=4"></script>
 <script>{
 const $ = i => document.getElementById(i), KEY = 'mitzi-quiz-1';
 let S = { r: {}, mute: false, name: '' }; try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); const many = JSON.parse(localStorage.getItem('splash-prep-players') || 'null'), one = many?.all?.[many.cur]; if (one) { S = Object.assign(S, one.S, { name: one.name === 'שחקן 1' ? '' : one.name }); localStorage.setItem(KEY, JSON.stringify(S)); localStorage.removeItem('splash-prep-players'); } } catch {}
@@ -139,7 +139,7 @@ function advance() { const a = list(), i = a.findIndex(q => q.id === cur.id);
   if (queue) return i + 1 < a.length ? ask(a[i + 1]) : (queue = null, report());
   const n = [...a.slice(i + 1), ...a.slice(0, i)].find(q => !R(q)); n ? ask(n) : end(); }
 
-// ---- the story: opens once on each device, and again from the home screen
+// ---- the story: opens on every visit, and again from the home screen
 const INK = 'stroke="#1d1733" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"', put = (h, x, y, w, hh) => h.replace('<svg ', `<svg x="${x}" y="${y}" width="${w}" height="${hh}" `);
 const bal = (x, y, c, a = 0) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 20C-17 10-20-2-18-10a18 18 0 0 1 36 0C20-2 17 10 0 20ZM-5 26l5-7 5 7Z" fill="${c}" ${INK}/><path d="M-10-10q1-8 7-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>`;
 const kid = (x, shirt, hair, skin, f) => `<g transform="translate(${x} 0) scale(${f} 1)"><path d="M-9 226v18M9 226v18" stroke="#1d1733" stroke-width="13" stroke-linecap="round"/><path d="M14 188L38 164" stroke="#1d1733" stroke-width="15" stroke-linecap="round"/><path d="M14 188L38 164" stroke="${skin}" stroke-width="7" stroke-linecap="round"/><path d="M-19 228V190q0-12 12-12H7q12 0 12 12v38Z" fill="${shirt}" ${INK}/><circle cy="156" r="22" fill="${skin}" ${INK}/><path d="M-23 154q-3-26 24-26 25 0 22 24-12-1-18-11-9 12-28 13Z" fill="${hair}" ${INK}/><circle cx="4" cy="158" r="2.6"/><circle cx="15" cy="158" r="2.6"/><path d="M3 166q7 7 13 0" fill="#fff" ${INK} stroke-width="3"/></g>`;
@@ -150,7 +150,7 @@ const TALE = [
   ['על כל ברז מחכה פתק עם שאלות', 'ברחוב אחד חשבון, בשני גאומטריה. כל תשובה נכונה משחררת עוד קצת מים.', () => `<path d="M0 0H360V270H0Z" fill="#ffd9a8"/><path d="M0 60H50M320 60H360M0 150H40M330 150H360M0 210H30" stroke="#e8b06f" stroke-width="5"/><g class="up"><g transform="rotate(-4 180 135)"><path d="M72 28H288V214l-34 34H72Z" fill="#fffdf6" ${INK}/><path d="M288 214h-34v34Z" fill="#e3ddcb" ${INK}/><path d="M146 14h68v26h-68Z" fill="#8fe0c4" ${INK}/><g font-family="Rubik,Arial,sans-serif" font-weight="900" fill="#1d1733" text-anchor="middle" direction="ltr"><text x="180" y="88" font-size="34">6 × 7 = ?</text><text x="122" y="222" font-size="22">?</text></g><path d="M96 108H264" stroke="#c9c2b0" stroke-width="4" stroke-dasharray="8 8"/><path d="M96 196L122 136L148 196Z" fill="#ffd400" ${INK}/><path d="M178 150h24v46h-24ZM202 150h24v46h-24Z" fill="#fff" ${INK}/><path d="M178 150h24v46h-24Z" fill="#1a8fd6" ${INK}/></g></g>`],
   ['"אני מכירה כל ברז ברחוב"', 'זאת מיצי. היא תראה לכם את הדרך, בתנאי אחד: לא להרטיב אותה.', () => `<path d="M0 206H360V270H0Z" fill="#74c44d"/><path d="M0 206H360" ${INK}/><g fill="#1a8fd6" ${INK} stroke-width="3">${[[38, 50], [84, 118], [30, 160], [322, 44], [286, 128], [334, 158]].map(([x, y]) => `<path d="M${x} ${y}q9 13 9 19a9 9 0 0 1-18 0q0-6 9-19Z"/>`).join('')}</g><g class="up"><path d="M246 74V214q0 15 13 15t13-13" fill="none" stroke="#1d1733" stroke-width="7" stroke-linecap="round"/><image href="cat.webp" x="86" y="78" width="180" height="180"/><path d="M88 84C96 26 150 8 184 8s92 18 100 76q-16-14-33 0-17-14-34 0-16-14-33 0-17-14-33 0-17-14-33 0-15-14-30 0Z" fill="#ff2f55" ${INK}/><path d="M151 84Q152 30 184 8Q216 30 217 84" fill="none" ${INK}/></g>`]];
 let page = 0; function tale(i = 0) { show('intro'); page = i; const [h, p, pic] = TALE[i], last = i === TALE.length - 1; $('dots').innerHTML = TALE.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join(''); $('scene').innerHTML = `<svg viewBox="0 0 360 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${pic()}</svg><div><h2>${h}</h2><p>${p}</p></div>`; $('turn').textContent = last ? 'לפתוח את הברזים!' : 'הלאה'; $('pass').style.visibility = last ? 'hidden' : ''; }
-const taleEnd = () => { S.story = 1; save(); map(); }, turn = () => { plop(); page < TALE.length - 1 ? tale(page + 1) : taleEnd(); };
+const taleEnd = () => map(), turn = () => { plop(); page < TALE.length - 1 ? tale(page + 1) : taleEnd(); };
 
 // ---- one question
 const HI = ['אני סומכת עליכם!', 'בואו נראה מה יש כאן…', 'קחו את הזמן.', 'אפשר להיעזר בדף ועיפרון.', 'עוד קצת ואני בבית!'], YES = ['שפריץ! נכון!', 'בול!', 'מיאו! איזה יופי!', 'מעולה!', 'רטוב ומדויק!'];
@@ -281,6 +281,9 @@ $('play').onclick = () => { const n = nextStop(); n < 0 ? (stop = mine().at(-1),
 $('turn').onclick = turn; $('scene').onclick = turn; $('pass').onclick = taleEnd; $('tale').onclick = () => tale();
 $('nm').oninput = e => { S.name = e.target.value.trim(); save(); }; $('nm').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
 window.quizTest = { tale, stopAt: i => { stop = i; end(); }, ALL, judge, ask, enter, at };
-mute(); S.story ? map() : tale();
-const hot = window.claude?.hot; hot?.snapshot?.(() => ({ S, id: cur && !queue ? cur.id : null })); const back = d => { if (!d?.S && !d?.P) return; S = Object.assign(S, d.S || d.P.all[d.P.cur].S); mute(); S.story ? map() : tale(); const q = ALL.find(q => q.id === d.id); if (q && !R(q)) { stop = q.stop; ask(q); } }; hot?.ready ? hot.ready(back) : back(hot?.data);
+mute(); tale();
+// GitHub Pages lets browsers keep an old copy, so the site asks for the current version and reloads itself when it is behind. Raise VER and version.txt together.
+const VER = '4'; const newer = () => { if (cur || kill || !location.hostname.endsWith('github.io')) return; fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : VER).then(t => { t = t.trim(); if (!cur && !kill && /^\d+$/.test(t) && +t > +VER && !location.search.includes('v=' + t)) location.replace('?v=' + t); }).catch(() => {}); };
+newer(); document.addEventListener('visibilitychange', () => { if (!document.hidden) newer(); });
+const hot = window.claude?.hot; hot?.snapshot?.(() => ({ S, id: cur && !queue ? cur.id : null })); const back = d => { if (!d?.S && !d?.P) return; S = Object.assign(S, d.S || d.P.all[d.P.cur].S); mute(); map(); const q = ALL.find(q => q.id === d.id); if (q && !R(q)) { stop = q.stop; ask(q); } }; hot?.ready ? hot.ready(back) : back(hot?.data);
 }</script></body></html>
