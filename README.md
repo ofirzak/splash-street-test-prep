@@ -2,6 +2,8 @@
 
 Maths and geometry practice for the start of grade 5, in Hebrew. The player picks a subject, answers the questions at each stop on the street, and unlocks a small game: water balloons, a maze or an arcade run. The cat comes from [Splash Street](https://github.com/ofirzak/splash-street).
 
+It opens with a short illustrated story, shown once per device and replayable from the home screen: someone locked all the taps before the big water fight.
+
 The questions follow a start-of-year grade 5 test by the Institute for the Advancement of Teaching, Learning and Social Integration (המכון לקידום ההוראה, הלמידה והאינטגרציה החברתית) at Bar-Ilan University. The solutions and hints were written for this game.
 
 ## Files
