@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl"><head><meta charset="utf-8"><title>חמש בריבוע</title>
-<meta name="claude:search" content="חמש בריבוע: משחק שאלות בחשבון ובגאומטריה לתחילת כיתה ה', בעברית. בוחרים חשבון או גאומטריה ועוברים תחנות לאורך רחוב עם החתולה מיצי, מקלידים תשובות, מסרטטים קווים, ובסוף כל תחנה משחקים קרב בלוני מים, מבוך או ריצת ארקייד. יש גם מסך התקדמות וארבעה עיצובים: רחוב, כדורגל, נצנצים ופופ-ארט. Hebrew grade 5 maths quiz game with a comic street map.">
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><title>ה' בריבוע</title>
+<meta name="claude:search" content="ה' בריבוע: משחק שאלות בחשבון ובגאומטריה לתחילת כיתה ה', בעברית. בוחרים חשבון או גאומטריה ועוברים תחנות לאורך רחוב עם החתולה מיצי, מקלידים תשובות, מסרטטים קווים, ובסוף כל תחנה משחקים קרב בלוני מים, מבוך או ריצת ארקייד. יש גם מסך התקדמות וארבעה עיצובים: רחוב, כדורגל, נצנצים ופופ-ארט. Hebrew grade 5 maths quiz game with a comic street map.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="תרגול חשבון וגאומטריה לכיתה ה', עם משחק בסוף כל תחנה"><meta property="og:title" content="חמש בריבוע"><meta property="og:description" content="תרגול חשבון וגאומטריה לכיתה ה', עם משחק בסוף כל תחנה"><link rel="icon" href="cat.webp">
+<meta name="description" content="תרגול חשבון וגאומטריה לכיתה ה', עם משחק בסוף כל תחנה"><meta property="og:title" content="ה' בריבוע"><meta property="og:description" content="תרגול חשבון וגאומטריה לכיתה ה', עם משחק בסוף כל תחנה"><link rel="icon" href="cat.webp">
 <link href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Hebrew:wght@600;800&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root,[data-th=street]{--ink:#1d1733;--red:#ff2f55;--sun:#ffd400;--water:#1a8fd6;--sky:#5cc4f5;--mint:#8fe0c4;--paper:#fffdf6;--grass:#74c44d;--go:#0f74b5;--maze:#74c44d;--scene:linear-gradient(#bfe9ff,#5cc4f5 70%,#74c44d 70%);--road:repeating-linear-gradient(#fffdf6 0 22px,#0000 22px 46px) center/6px 100% no-repeat,#7d7a8c;--edge:4px solid var(--ink);--r:22px 26px 20px 24px;--d:"Playpen Sans Hebrew",Rubik,sans-serif}
@@ -53,7 +53,7 @@ li:nth-child(even) .stop>svg{order:3}li:nth-child(even) .mid{order:2}li:nth-chil
 .foot{max-width:620px;margin:auto;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative}
 .drops{display:flex;justify-content:center;gap:3px;margin-top:3px}.drops svg{width:18px;height:22px}
 </style>
-<main id="map"><header><div><h1>חמש בריבוע</h1><p>חשבון וגאומטריה לכיתה ה'. בסוף כל תחנה מחכה משחק!</p><label id="nl">שם <input id="nm" maxlength="14" autocomplete="off"></label></div><img src="cat.webp" alt="מיצי החתולה" width="420" height="420"></header>
+<main id="map"><header><div><h1>ה' בריבוע</h1><p>חשבון וגאומטריה לכיתה ה'. בסוף כל תחנה מחכה משחק!</p><label id="nl">שם <input id="nm" maxlength="14" autocomplete="off"></label></div><img src="cat.webp" alt="מיצי החתולה" width="420" height="420"></header>
 <div id="street"><div id="tools"><button id="style">שנה סגנון</button><button class="ib mus" aria-label="מוזיקה"></button><button class="ib snd" aria-label="צלילים"></button></div><div id="subs" role="group" aria-label="במה מתרכזים?"></div><ol id="stops"></ol><div class="foot"><button class="go" id="play"></button><button class="go alt" id="toRep">איך התקדמתי?</button></div></div></main>
 
 <style>
@@ -61,7 +61,7 @@ li:nth-child(even) .stop>svg{order:3}li:nth-child(even) .mid{order:2}li:nth-chil
 #looks{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px}#looks button{color:var(--ink);background:var(--scene);padding:18px 8px 0;display:flex;flex-direction:column;align-items:center;overflow:hidden}#looks svg{width:min(76%,150px)}
 #looks b{align-self:stretch;margin:12px -8px 0;padding:9px 4px 11px;background:var(--paper);border-top:4px solid var(--ink);font:800 clamp(19px,5.6vw,24px)/1.15 var(--d)}#looks [aria-pressed=true] b{background:var(--sun)}
 </style>
-<main id="pick" hidden><h1>חמש בריבוע</h1><h2>באיזה סגנון משחקים?</h2><div id="looks"></div></main>
+<main id="pick" hidden><h1>ה' בריבוע</h1><h2>באיזה סגנון משחקים?</h2><div id="looks"></div></main>
 
 <style>
 #quiz{max-width:560px;margin:auto;padding:10px 12px 24px;min-height:100vh;min-height:100dvh}
@@ -110,7 +110,7 @@ li:nth-child(even) .stop>svg{order:3}li:nth-child(even) .mid{order:2}li:nth-chil
 </style>
 <main id="end" hidden></main><main id="rep" hidden></main>
 
-<script src="questions.js?v=8"></script>
+<script src="questions.js?v=9"></script>
 <script>{
 const $ = i => document.getElementById(i), KEY = 'mitzi-quiz-1';
 let S = { r: {}, mute: false, name: '' }; try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); const many = JSON.parse(localStorage.getItem('splash-prep-players') || 'null'), one = many?.all?.[many.cur]; if (one) { S = Object.assign(S, one.S, { name: one.name === 'שחקן 1' ? '' : one.name }); localStorage.setItem(KEY, JSON.stringify(S)); localStorage.removeItem('splash-prep-players'); } } catch {}
@@ -318,7 +318,7 @@ function runner(box, lvl) { const cv = document.createElement('canvas'), g = cv.
 function report() { show('rep'); const d = ALL.filter(R), one = d.filter(q => R(q).p === 2), miss = d.filter(q => R(q).p < 2);
   $('rep').innerHTML = `<button class="ib" id="rh" aria-label="חזרה למפה">${$('home').innerHTML}</button><h2>איך התקדמתי?</h2><p>${S.name ? `<b>${esc(S.name)}:</b> ` : ''}${d.length ? `${one.length} מתוך ${d.length} נכונות בניסיון ראשון. ${d.length < ALL.length ? `עוד לא נענו: ${ALL.length - d.length}.` : 'כל השאלות נענו.'}` : 'עוד לא ענו על שאלות.'}</p>${Object.values(SUBS).map(([n, a]) => `<section class="card"><h3>${n}</h3>${a.map(i => { const s = STOPS[i], x = stat(i); return `<div class="sc"><span>${s.name}</span><div><i style="width:${x.one / x.n * 100}%"></i><i style="width:${x.two / x.n * 100}%"></i></div><b>${x.one}/${x.n}</b></div>`; }).join('')}<small>כחול: ניסיון ראשון. צהוב: אחרי רמז.</small></section>`).join('')}${miss.length ? `<section class="card"><h3>כדאי לחזור על אלה</h3>${miss.map(q => `<div class="miss"><p><b>${q.id}.</b> ${md(q.q)} ${q.x ? md('`' + q.x.replace(/\{_\/_\}/g, '?').replace(/_/g, '?') + '`') : ''}</p><p class="r">נענה: <bdi>${esc(R(q).g)}</bdi></p><p class="g">${R(q).p ? 'תוקן אחרי רמז. ' : ''}פתרון: ${md(q.s)}</p></div>`).join('')}</section>` : ''}<div class="row">${miss.length ? '<button class="go" id="prac">תרגול השאלות האלה</button>' : ''}<button class="go alt" id="copy">העתקת סיכום ל-WhatsApp</button><button class="go alt" id="wipe">איפוס התשובות</button></div>`;
   $('rh').onclick = map; if (miss.length) $('prac').onclick = () => { queue = miss; ask(miss[0]); };
-  $('copy').onclick = async () => { const t = `חמש בריבוע${S.name ? ': ' + S.name : ''}\n${one.length} מתוך ${d.length} נכונות בניסיון ראשון (מתוך ${ALL.length} שאלות בסך הכול)\n` + Object.values(SUBS).map(([n, a]) => `*${n}*\n` + a.map(i => `${STOPS[i].name}: ${stat(i).one}/${stat(i).n}`).join('\n')).join('\n') + (miss.length ? `\nלחזור על שאלות: ${miss.map(q => q.id).join(', ')}` : ''); try { await navigator.clipboard.writeText(t); $('copy').textContent = 'הועתק'; } catch { $('copy').textContent = 'ההעתקה נחסמה בדפדפן'; } };
+  $('copy').onclick = async () => { const t = `ה' בריבוע${S.name ? ': ' + S.name : ''}\n${one.length} מתוך ${d.length} נכונות בניסיון ראשון (מתוך ${ALL.length} שאלות בסך הכול)\n` + Object.values(SUBS).map(([n, a]) => `*${n}*\n` + a.map(i => `${STOPS[i].name}: ${stat(i).one}/${stat(i).n}`).join('\n')).join('\n') + (miss.length ? `\nלחזור על שאלות: ${miss.map(q => q.id).join(', ')}` : ''); try { await navigator.clipboard.writeText(t); $('copy').textContent = 'הועתק'; } catch { $('copy').textContent = 'ההעתקה נחסמה בדפדפן'; } };
   $('wipe').onclick = () => { if ($('wipe').dataset.y) { S.r = {}; S.best = {}; save(); map(); } else { $('wipe').dataset.y = 1; $('wipe').textContent = 'למחוק את כל התשובות?'; } }; }
 
 $('stops').onclick = e => { const b = e.target.closest('.stop'); if (b) enter(+b.dataset.i); };
@@ -329,7 +329,7 @@ $('nm').oninput = e => { S.name = e.target.value.trim(); save(); }; $('nm').onke
 window.quizTest = { ear: () => { const a = ac.createAnalyser(); out.connect(a); return { a, ac, out }; }, setLook: k => { S.look = k; save(); map(); }, stopAt: i => { stop = i; end(); }, ALL, judge, ask, enter, at };
 mute(); S.look ? map() : pick();
 // GitHub Pages lets browsers keep an old copy, so the site asks for the current version and reloads itself when it is behind. Raise VER and version.txt together.
-const VER = '8'; const newer = () => { if (cur || kill || !location.hostname.endsWith('github.io')) return; fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : VER).then(t => { t = t.trim(); if (!cur && !kill && /^\d+$/.test(t) && +t > +VER && !location.search.includes('v=' + t)) location.replace('?v=' + t); }).catch(() => {}); };
+const VER = '9'; const newer = () => { if (cur || kill || !location.hostname.endsWith('github.io')) return; fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : VER).then(t => { t = t.trim(); if (!cur && !kill && /^\d+$/.test(t) && +t > +VER && !location.search.includes('v=' + t)) location.replace('?v=' + t); }).catch(() => {}); };
 newer(); document.addEventListener('visibilitychange', () => { if (!document.hidden) newer(); });
 const hot = window.claude?.hot; hot?.snapshot?.(() => ({ S, id: cur && !queue ? cur.id : null })); const back = d => { if (!d?.S && !d?.P) return; S = Object.assign(S, d.S || d.P.all[d.P.cur].S); mute(); map(); const q = ALL.find(q => q.id === d.id); if (q && !R(q)) { stop = q.stop; ask(q); } }; hot?.ready ? hot.ready(back) : back(hot?.data);
 }</script></body></html>

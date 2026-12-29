@@ -1,4 +1,4 @@
-# חמש בריבוע (Five Squared)
+# ה' בריבוע (Grade 5, Squared)
 
 Maths and geometry practice for the start of grade 5, in Hebrew. Previously called Splash-Street Test Prep, which is still the name in the address. The player picks a look and a subject, answers the questions at each stop on the street, and unlocks a small game: water balloons, a maze or an arcade run. The cat comes from [Splash Street](https://github.com/ofirzak/splash-street).
 
