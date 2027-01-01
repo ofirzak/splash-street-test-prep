@@ -7,7 +7,8 @@ The questions follow a start-of-year grade 5 test by the Institute for the Advan
 ## Files
 
 - `index.html`: the page, the games and the progress screen.
-- `questions.js`: all the questions, answers, hints and solutions.
+- `questions.js`: the original questions, answers, hints and solutions.
+- `variants.js`: makes a new version of each question, with other numbers or shapes. A saved seed rebuilds the same version.
 - `cat.webp`: the cat.
 - `version.txt`: the current version number. Raise it together with `VER` in `index.html`, so open copies refresh themselves.
 
