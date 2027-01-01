@@ -110,7 +110,7 @@ li:nth-child(even) .stop>svg{order:3}li:nth-child(even) .mid{order:2}li:nth-chil
 </style>
 <main id="end" hidden></main><main id="rep" hidden></main>
 
-<script src="questions.js?v=11"></script>
+<script src="questions.js?v=12"></script>
 <script>{
 const $ = i => document.getElementById(i), KEY = 'mitzi-quiz-1';
 let S = { r: {}, mute: false, name: '' }; try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); const many = JSON.parse(localStorage.getItem('splash-prep-players') || 'null'), one = many?.all?.[many.cur]; if (one) { S = Object.assign(S, one.S, { name: one.name === 'שחקן 1' ? '' : one.name }); localStorage.setItem(KEY, JSON.stringify(S)); localStorage.removeItem('splash-prep-players'); } } catch {}
@@ -162,7 +162,7 @@ const splash = (x, y, n = 16) => { if (calm) return; for (let i = 0; i < n; i++)
 
 // ---- screens
 const show = n => { for (const m of ['pick', 'map', 'quiz', 'end', 'rep']) $(m).hidden = m !== n; clearTimeout(tick); clearInterval(sea); kill?.(); kill = null; if (n !== 'quiz') cur = null; scrollTo(0, 0); };
-let kill = null, tick, sea, cur = null, st = null, stop = 0, queue = null;
+let kill = null, tick, sea, cur = null, st = null, stop = 0, queue = null, after = null;
 const GEO = 5, SUBS = { math: ['חשבון', [0, 1, 2, 3, 4]], geo: ['גאומטריה', [5, 6]] }, sub = () => SUBS[S.sub] ? S.sub : 'math', mine = () => SUBS[sub()][1];
 const PIC = { math: '<svg viewBox="0 0 100 46" aria-hidden="true"><g fill="none" stroke="#1d1733" stroke-width="13" stroke-linecap="round"><path d="M22 9v28M8 23h28M64 11l24 24M88 11L64 35"/></g><g fill="none" stroke-width="6" stroke-linecap="round"><path d="M22 9v28M8 23h28" stroke="#ff2f55"/><path d="M64 11l24 24M88 11L64 35" stroke="#1a8fd6"/></g></svg>', geo: '<svg viewBox="0 0 100 46" aria-hidden="true"><g stroke="#1d1733" stroke-width="3.5" stroke-linejoin="round"><path d="M4 41L26 5L48 41Z" fill="#8fe0c4"/><path d="M56 16L67 5H96V30L85 41H56Z" fill="#ff8a1f"/><path d="M56 16H85V41M85 16L96 5" fill="none"/></g></svg>' };
 const nextStop = () => mine().find(i => stat(i).d < stat(i).n) ?? -1;
@@ -174,9 +174,11 @@ function map() { show('map'); queue = null; dress();  $('nm').value = S.name; co
 // the look is asked for once, on the first visit, and again from the button on the home screen
 function pick() { show('pick'); dress(); $('looks').innerHTML = Object.entries(LOOKS).map(([k, l], i) => `<button class="card" data-th="${k}" data-look="${k}" aria-pressed="${k === S.look}">${art(STOPS[[1, 0, 2, 5][i]].c, i === 3 ? 0 : i, k)}<b>${l.n}</b></button>`).join(''); }
 function enter(i) { stop = i; S.sub = i < GEO ? 'math' : 'geo'; save(); queue = null; const q = at(i).find(q => !R(q)); q ? ask(q) : end(); }
+// going back over missed questions: a right answer raises the score, a wrong one never lowers it
+const redo = (a, then) => { queue = a; after = then; ask(a[0]); }, fixed = a => a.filter(q => R(q)?.fix && R(q).p === 2).length, tally = a => { const d = a.filter(R), n = d.filter(q => R(q).p === 2).length, f = fixed(a); return `${n} מתוך ${d.length} נכונות${f ? `, ${f === 1 ? 'אחת מהן' : `${f} מהן`} אחרי תיקון` : ''}`; };
 const list = () => queue || at(stop);
 function advance() { const a = list(), i = a.findIndex(q => q.id === cur.id);
-  if (queue) return i + 1 < a.length ? ask(a[i + 1]) : (queue = null, report());
+  if (queue) return i + 1 < a.length ? ask(a[i + 1]) : (queue = null, after());
   const n = [...a.slice(i + 1), ...a.slice(0, i)].find(q => !R(q)); n ? ask(n) : end(); }
 
 // ---- one question
@@ -206,7 +208,7 @@ const given = () => { const k = kind(); return k === 'num' ? (cur.x.includes('{_
 function judge(q, v, sel) { const k = q.type || 'num'; if (k === 'num') { const n = v.map(x => x === '' ? '' : +x); return q.ok ? q.ok(n) : q.a.every((a, i) => a === n[i]); } if (k === 'pick') return sel[0] === q.a; if (k === 'tiles') return sel.join() === q.a.join(); if (k === 'multi') return sel.length === q.a.length && q.a.every(i => sel.includes(i)); return q.ok(sel); }
 function check() { if (st.over || !ready()) return; const r = judge(cur, st.v, st.sel), b = $('box').getBoundingClientRect();
   if (typeof r === 'string') return say(r, 'no');
-  if (r) { st.over = true; const p = st.tries ? 1 : 2; if (!queue) { S.r[cur.id] = { p, g: st.first }; save(); } good(); splash(b.left + b.width / 2, b.top + b.height / 2); draw(); $('box').classList.add('good'); const c = $('who').firstElementChild; c.classList.remove('hop'); void c.offsetWidth; c.classList.add('hop'); say(any(YES), 'ok'); const id = cur.id; tick = setTimeout(() => { if (cur?.id === id) advance(); }, 1300); return; }
+  if (r) { st.over = true; const p = st.tries ? 1 : 2; const was = R(cur), up = queue && p > was.p; if (!queue) S.r[cur.id] = { p, g: st.first }; else if (up) { was.p = p; was.fix = 1; } save(); good(); splash(b.left + b.width / 2, b.top + b.height / 2); draw(); $('box').classList.add('good'); const c = $('who').firstElementChild; c.classList.remove('hop'); void c.offsetWidth; c.classList.add('hop'); say(up ? (p === 2 ? 'תיקנתם! הציון עלה.' : 'נכון! הציון עלה קצת.') : any(YES), 'ok'); const id = cur.id; tick = setTimeout(() => { if (cur?.id === id) advance(); }, 1300); return; }
   nope(); st.tries++; st.first ||= given();
   if (st.tries > 1 || cur.one) { st.over = true; if (!queue) { S.r[cur.id] = { p: 0, g: st.first }; save(); } draw(); say((cur.one ? 'לא הפעם. ' : 'התשובה: ') + md(cur.s), 'no'); }
   else { if (kind() === 'pick') { st.bad.push(st.sel[0]); st.sel = []; } else if (kind() === 'num') st.f = 0, st.fresh = true; draw(); say('כמעט! ' + md(cur.h), 'no'); } }
@@ -238,8 +240,9 @@ addEventListener('keydown', e => { if (!cur || e.ctrlKey || e.metaKey) return; c
 // ---- end of a stop: water balloons
 const COL = ['#ff2f55', '#ffd400', '#7a4fd0', '#00a59a', '#ff8a1f'];
 function end() { const x = stat(stop), last = nextStop() < 0, n = stars(stop); show('end');
-  $('end').innerHTML = `<h2>${last ? `סיימתם את כל ה${SUBS[sub()][0]}!` : `סיימתם: ${STOPS[stop].name}`}</h2>${drops(n)}<p>${x.one} מתוך ${x.n} נכונות בניסיון ראשון${x.two ? `, ועוד ${x.two} בניסיון שני` : ''}</p><div id="sea" class="card"><b id="cnt"></b><img src="cat.webp" alt=""><button class="go" id="war">${PLAY[stop][0] === 'bal' && L().bal ? L().bal[1] : GAMES[PLAY[stop][0]].go}</button></div><p id="rule">${wear(GAMES[PLAY[stop][0]].rule[PLAY[stop][1]])}</p><div class="row"><button class="go alt" id="toMap">למפה</button><button class="go alt" id="again">התחנה מההתחלה</button>${last ? '<button class="go" id="rp">איך התקדמתי?</button>' : ''}</div>`; good();
-  $('toMap').onclick = map; $('again').onclick = () => { if ($('again').dataset.y) { at(stop).forEach(q => delete S.r[q.id]); save(); enter(stop); } else { $('again').dataset.y = 1; $('again').textContent = 'למחוק את התשובות ולהתחיל?'; } }; if (last) $('rp').onclick = report; $('war').onclick = war; }
+  const miss = at(stop).filter(q => R(q)?.p < 2);
+  $('end').innerHTML = `<h2>${last ? `סיימתם את כל ה${SUBS[sub()][0]}!` : `סיימתם: ${STOPS[stop].name}`}</h2>${drops(n)}<p>${tally(at(stop))}${x.two ? `, ועוד ${x.two === 1 ? 'אחת' : x.two} אחרי רמז` : ''}</p><div id="sea" class="card"><b id="cnt"></b><img src="cat.webp" alt=""><button class="go" id="war">${PLAY[stop][0] === 'bal' && L().bal ? L().bal[1] : GAMES[PLAY[stop][0]].go}</button></div><p id="rule">${wear(GAMES[PLAY[stop][0]].rule[PLAY[stop][1]])}</p><div class="row">${miss.length ? `<button class="go" id="fix">${miss.length === 1 ? 'לתקן טעות אחת' : `לתקן ${miss.length} טעויות`}</button>` : ''}<button class="go alt" id="toMap">למפה</button><button class="go alt" id="again">התחנה מההתחלה</button>${last ? '<button class="go" id="rp">איך התקדמתי?</button>' : ''}</div>`; good();
+  if (miss.length) { const here = stop; $('fix').onclick = () => redo(miss, () => { stop = here; end(); }); } $('toMap').onclick = map; $('again').onclick = () => { if ($('again').dataset.y) { at(stop).forEach(q => delete S.r[q.id]); save(); enter(stop); } else { $('again').dataset.y = 1; $('again').textContent = 'למחוק את התשובות ולהתחיל?'; } }; if (last) $('rp').onclick = report; $('war').onclick = war; }
 // Which game waits at each stop, and how hard: the second time round is harder.
 const PLAY = [['bal', 0], ['maze', 0], ['run', 0], ['bal', 1], ['maze', 1], ['maze', 0], ['run', 1]];
 const GAMES = {
@@ -299,10 +302,10 @@ function runner(box, lvl) { const cv = document.createElement('canvas'), g = cv.
   window.quizTest.run = () => ({ things, y, X, sp: (lvl ? 260 : 215) + t * 3.2 }); raf = requestAnimationFrame(frame); }
 
 // ---- report
-function report() { show('rep'); const d = ALL.filter(R), one = d.filter(q => R(q).p === 2), miss = d.filter(q => R(q).p < 2);
-  $('rep').innerHTML = `<button class="ib" id="rh" aria-label="חזרה למפה">${$('home').innerHTML}</button><h2>איך התקדמתי?</h2><p>${S.name ? `<b>${esc(S.name)}:</b> ` : ''}${d.length ? `${one.length} מתוך ${d.length} נכונות בניסיון ראשון. ${d.length < ALL.length ? `עוד לא נענו: ${ALL.length - d.length}.` : 'כל השאלות נענו.'}` : 'עוד לא ענו על שאלות.'}</p>${Object.values(SUBS).map(([n, a]) => `<section class="card"><h3>${n}</h3>${a.map(i => { const s = STOPS[i], x = stat(i); return `<div class="sc"><span>${s.name}</span><div><i style="width:${x.one / x.n * 100}%"></i><i style="width:${x.two / x.n * 100}%"></i></div><b>${x.one}/${x.n}</b></div>`; }).join('')}<small>כחול: ניסיון ראשון. צהוב: אחרי רמז.</small></section>`).join('')}${miss.length ? `<section class="card"><h3>כדאי לחזור על אלה</h3>${miss.map(q => `<div class="miss"><p><b>${q.id}.</b> ${md(q.q)} ${q.x ? md('`' + q.x.replace(/\{_\/_\}/g, '?').replace(/_/g, '?') + '`') : ''}</p><p class="r">נענה: <bdi>${esc(R(q).g)}</bdi></p><p class="g">${R(q).p ? 'תוקן אחרי רמז. ' : ''}פתרון: ${md(q.s)}</p></div>`).join('')}</section>` : ''}<div class="row">${miss.length ? '<button class="go" id="prac">תרגול השאלות האלה</button>' : ''}<button class="go alt" id="copy">העתקת סיכום ל-WhatsApp</button><button class="go alt" id="wipe">איפוס התשובות</button></div>`;
-  $('rh').onclick = map; if (miss.length) $('prac').onclick = () => { queue = miss; ask(miss[0]); };
-  $('copy').onclick = async () => { const t = `ה' בריבוע${S.name ? ': ' + S.name : ''}\n${one.length} מתוך ${d.length} נכונות בניסיון ראשון (מתוך ${ALL.length} שאלות בסך הכול)\n` + Object.values(SUBS).map(([n, a]) => `*${n}*\n` + a.map(i => `${STOPS[i].name}: ${stat(i).one}/${stat(i).n}`).join('\n')).join('\n') + (miss.length ? `\nלחזור על שאלות: ${miss.map(q => q.id).join(', ')}` : ''); try { await navigator.clipboard.writeText(t); $('copy').textContent = 'הועתק'; } catch { $('copy').textContent = 'ההעתקה נחסמה בדפדפן'; } };
+function report() { show('rep'); const d = ALL.filter(R), miss = d.filter(q => R(q).p < 2);
+  $('rep').innerHTML = `<button class="ib" id="rh" aria-label="חזרה למפה">${$('home').innerHTML}</button><h2>איך התקדמתי?</h2><p>${S.name ? `<b>${esc(S.name)}:</b> ` : ''}${d.length ? `${tally(ALL)}. ${d.length < ALL.length ? `עוד לא נענו: ${ALL.length - d.length}.` : 'כל השאלות נענו.'}` : 'עוד לא ענו על שאלות.'}</p>${Object.values(SUBS).map(([n, a]) => `<section class="card"><h3>${n}</h3>${a.map(i => { const s = STOPS[i], x = stat(i); return `<div class="sc"><span>${s.name}</span><div><i style="width:${x.one / x.n * 100}%"></i><i style="width:${x.two / x.n * 100}%"></i></div><b>${x.one}/${x.n}</b></div>`; }).join('')}<small>כחול: נכון. צהוב: נכון אחרי רמז.</small></section>`).join('')}${miss.length ? `<section class="card"><h3>כדאי לחזור על אלה</h3>${miss.map(q => `<div class="miss"><p><b>${q.id}.</b> ${md(q.q)} ${q.x ? md('`' + q.x.replace(/\{_\/_\}/g, '?').replace(/_/g, '?') + '`') : ''}</p><p class="r">נענה: <bdi>${esc(R(q).g)}</bdi></p><p class="g">${R(q).p ? 'תוקן אחרי רמז. ' : ''}פתרון: ${md(q.s)}</p></div>`).join('')}</section>` : ''}<div class="row">${miss.length ? '<button class="go" id="prac">לתקן ולשפר את הציון</button>' : ''}<button class="go alt" id="copy">העתקת סיכום ל-WhatsApp</button><button class="go alt" id="wipe">איפוס התשובות</button></div>`;
+  $('rh').onclick = map; if (miss.length) $('prac').onclick = () => redo(miss, report);
+  $('copy').onclick = async () => { const t = `ה' בריבוע${S.name ? ': ' + S.name : ''}\n${tally(ALL)} (מתוך ${ALL.length} שאלות בסך הכול)\n` + Object.values(SUBS).map(([n, a]) => `*${n}*\n` + a.map(i => `${STOPS[i].name}: ${stat(i).one}/${stat(i).n}`).join('\n')).join('\n') + (miss.length ? `\nלחזור על שאלות: ${miss.map(q => q.id).join(', ')}` : ''); try { await navigator.clipboard.writeText(t); $('copy').textContent = 'הועתק'; } catch { $('copy').textContent = 'ההעתקה נחסמה בדפדפן'; } };
   $('wipe').onclick = () => { if ($('wipe').dataset.y) { S.r = {}; S.best = {}; save(); map(); } else { $('wipe').dataset.y = 1; $('wipe').textContent = 'למחוק את כל התשובות?'; } }; }
 
 $('stops').onclick = e => { const b = e.target.closest('.stop'); if (b) enter(+b.dataset.i); };
@@ -313,7 +316,7 @@ $('nm').oninput = e => { S.name = e.target.value.trim(); save(); }; $('nm').onke
 window.quizTest = {  setLook: k => { S.look = k; save(); map(); }, stopAt: i => { stop = i; end(); }, ALL, judge, ask, enter, at };
 mute(); S.look ? map() : pick();
 // GitHub Pages lets browsers keep an old copy, so the site asks for the current version and reloads itself when it is behind. Raise VER and version.txt together.
-const VER = '11'; const newer = () => { if (cur || kill || !location.hostname.endsWith('github.io')) return; fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : VER).then(t => { t = t.trim(); if (!cur && !kill && /^\d+$/.test(t) && +t > +VER && !location.search.includes('v=' + t)) location.replace('?v=' + t); }).catch(() => {}); };
+const VER = '12'; const newer = () => { if (cur || kill || !location.hostname.endsWith('github.io')) return; fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : VER).then(t => { t = t.trim(); if (!cur && !kill && /^\d+$/.test(t) && +t > +VER && !location.search.includes('v=' + t)) location.replace('?v=' + t); }).catch(() => {}); };
 newer(); document.addEventListener('visibilitychange', () => { if (!document.hidden) newer(); });
 const hot = window.claude?.hot; hot?.snapshot?.(() => ({ S, id: cur && !queue ? cur.id : null })); const back = d => { if (!d?.S && !d?.P) return; S = Object.assign(S, d.S || d.P.all[d.P.cur].S); mute(); map(); const q = ALL.find(q => q.id === d.id); if (q && !R(q)) { stop = q.stop; ask(q); } }; hot?.ready ? hot.ready(back) : back(hot?.data);
 }</script></body></html>
